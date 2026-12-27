@@ -304,10 +304,13 @@
       <div class="don-grid">
         <article class="don don-qr">
           <h3>QRIS</h3>
-          <p>Pindai kode QR dari aplikasi bank atau e-wallet apa pun yang mendukung QRIS.</p>
-          <figure class="qr">
+          <p>Tekan tombol di bawah, lalu pindai kode QR dari aplikasi bank atau e-wallet apa pun yang mendukung QRIS.</p>
+          <div class="qr" id="qrBox" tabindex="-1">
             <img src="assets/img/qris.png" alt="Kode QRIS donasi OPhoneLive, merchant TAMI MEDIA" width="600" height="600" decoding="async">
-          </figure>
+            <span class="qr-veil" aria-hidden="true"></span>
+            <span class="qr-sweep" aria-hidden="true"></span>
+            <button class="btn btn-line qr-btn" type="button" id="qrBtn" aria-controls="qrBox" aria-expanded="false">Tampilkan QRIS</button>
+          </div>
           <p class="don-meta">Merchant: TAMI MEDIA</p>
         </article>
         <article class="don don-dana">

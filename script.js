@@ -91,6 +91,18 @@
     });
   }
 
+  /* --- QRIS: tertutup dulu, terhapus dengan sapuan saat tombol ditekan --- */
+  var qrBox = document.getElementById('qrBox');
+  var qrBtn = document.getElementById('qrBtn');
+  if (qrBox && qrBtn) {
+    qrBtn.addEventListener('click', function () {
+      if (qrBox.classList.contains('is-on')) return;
+      qrBtn.setAttribute('aria-expanded', 'true');
+      qrBox.classList.add('is-on');
+      try { qrBox.focus({ preventScroll: true }); } catch (err) { qrBox.focus(); }
+    });
+  }
+
   /* --- dialog donasi --- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-dlg]'), function (tombol) {
     tombol.addEventListener('click', function () {
