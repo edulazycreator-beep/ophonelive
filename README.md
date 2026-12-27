@@ -22,7 +22,7 @@ Catatan struktur: tidak ada `.kicker` (label kecil di atas heading), tidak ada `
 
 ## Mengubah tautan unduhan
 
-Tombol "Unduh APK debug (build 70)" di bagian `#unduh` menunjuk langsung ke rilis:
+Tombol "Unduh APK" di bagian `#unduh` (label penuh sebelumnya "Unduh APK debug (build 70)", diperpendek atas permintaan) menunjuk langsung ke rilis:
 
 ```
 https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhoneLive-0.1.0-debug-70.apk
