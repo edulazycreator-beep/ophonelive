@@ -211,6 +211,28 @@ section[id]{scroll-margin-top:84px}
 .steps h3{font-size:1.15rem;margin-bottom:8px}
 .steps p{color:var(--text-2);font-size:.94rem}
 
+/* ---------- HARGA ---------- */
+.price-grid{display:grid;gap:16px;align-items:start}
+.plan{position:relative;display:flex;flex-direction:column;padding:30px 24px 28px;border:1px solid var(--border);border-radius:var(--r-xl);background:var(--surface)}
+.plan-free{border-color:rgba(81,157,72,.55);background:linear-gradient(170deg,rgba(81,157,72,.16),var(--surface) 46%);box-shadow:0 34px 80px -46px var(--accent-glow)}
+.plan-badge{font-family:var(--font-head);font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-soft);background:rgba(81,157,72,.14);border:1px solid rgba(81,157,72,.34);border-radius:999px;padding:6px 13px;width:fit-content;margin-bottom:18px}
+.plan-badge-alt{color:var(--text-2);background:transparent;border-color:var(--border-strong)}
+.plan h3{font-size:1.35rem}
+.plan-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-family:var(--font-head);margin:14px 0 12px}
+.plan-price b{font-size:clamp(2.4rem,9vw,3.1rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+.plan-donate .plan-price b{font-size:clamp(1.9rem,7vw,2.4rem)}
+.plan-price span{font-size:.88rem;font-weight:500;color:var(--text-2)}
+.plan-desc{color:var(--text-2);font-size:.94rem}
+.plan-list{list-style:none;margin:22px 0 26px;padding:20px 0 0;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px}
+.plan-list li{position:relative;padding-left:30px;font-size:.92rem;color:var(--text-2)}
+.plan-list li b{color:var(--text);font-weight:600}
+.plan-list li::before{content:'';position:absolute;left:0;top:.34em;width:18px;height:18px;border-radius:50%;background:rgba(81,157,72,.2);border:1px solid var(--accent)}
+.plan-list li::after{content:'';position:absolute;left:5px;top:.6em;width:8px;height:4px;border-left:2px solid var(--accent-soft);border-bottom:2px solid var(--accent-soft);transform:rotate(-45deg)}
+.plan .btn{width:100%;margin-top:auto}
+.plan-foot{margin-top:14px;font-size:.78rem;color:var(--text-3);text-align:center}
+.amt{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0}
+.amt li{font-family:var(--font-head);font-weight:600;font-size:.8rem;color:var(--accent-soft);border:1px solid rgba(81,157,72,.4);background:rgba(81,157,72,.08);padding:6px 12px;border-radius:8px}
+
 /* ---------- UNDUH ---------- */
 .dl{display:flex;flex-direction:column;gap:36px}
 .dl-copy p{color:var(--text-2);margin-top:16px}
@@ -245,6 +267,9 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   .stat:nth-child(2n){border-right:1px solid var(--border)}
   .stat:last-child{border-right:0}
   .cards,.src-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:repeat(2,1fr)}
+  .amt{margin-top:auto;padding-top:20px}
+  .plan-donate .plan-list{margin-top:18px}
   .cards{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
   .foot-in{flex-direction:row;justify-content:space-between;align-items:flex-start}
@@ -265,6 +290,8 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   .mascot{position:absolute;right:0;bottom:10px;width:112px;margin:0}
   .sec{padding:104px 0}
   .sec-head{margin-bottom:56px}
+  .price-grid{gap:18px;align-items:stretch}
+  .plan{padding:38px 34px 34px}
   .cards{grid-template-columns:repeat(3,1fr);gap:18px}
   .src-grid{grid-template-columns:repeat(4,1fr);gap:16px}
   .split{flex-direction:row;align-items:center;gap:64px}

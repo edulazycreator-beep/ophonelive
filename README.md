@@ -9,12 +9,22 @@ Aplikasi: https://github.com/edulazycreator-beep/YukLive
 
 | Berkas | Keterangan |
 |---|---|
-| `index.html` | Satu halaman: hero + mockup studio, fitur, sumber video, subtitle, alur 3 langkah, unduh APK, FAQ |
+| `index.html` | Satu halaman: hero + mockup studio, fitur, sumber video, subtitle, alur 3 langkah, harga (gratis + traktir pengembang), unduh APK, FAQ |
 | `style.css` | Semua gaya, palet dari `ui/theme/Color.kt` aplikasi (`#14080e`, `#519d48`, `#9bd192`, `#ff3b30`) |
 | `script.js` | Menu HP (drawer + scrim), sorot kata subtitle, ganti caption mockup |
 | `assets/img/` | `podcast.jpg`, `singer.jpg`, `mascot.png` (transparan), `og.jpg` (1200×630), `favicon.svg` |
 
 HTML/CSS/JS murni, tanpa build step. Font Host Grotesk + Poppins dari Google Fonts (OFL).
+
+## Mengubah tautan dukungan
+
+Bagian `#harga` berisi dua kartu: **Gratis** (semua fitur, Rp 0) dan **Traktir pengembang** (sukarela). Tombol donasi ada di kartu kedua dan menunjuk ke:
+
+```
+https://saweria.co/munawartamimi
+```
+
+Ganti bila akun Saweria/Trakteer milikmu berbeda (ada penanda `<!-- GANTI ... -->` di `index.html`). Untuk QRIS statis, tambahkan gambarnya ke `assets/img/` lalu ganti tautan tombol ke `assets/img/qris.png`.
 
 ## Mengubah tautan unduhan
 
