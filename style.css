@@ -236,12 +236,18 @@ details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 
 /* ---------- DONASI ---------- */
-.don-grid{display:grid;gap:14px}
-.don{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:24px}
+.don-grid{display:grid;gap:16px;align-items:stretch}
+.don{display:flex;flex-direction:column;align-items:center;gap:12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:26px 24px;text-align:center}
 .don h3{font-size:1.15rem}
-.don p{color:var(--text-2);font-size:.94rem;max-width:32em}
+.don p{color:var(--text-2);font-size:.94rem;max-width:26em}
 .don b{color:var(--text);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.don .btn{margin-top:4px;white-space:normal;text-align:center}
+.don .btn{width:100%;margin:0;white-space:normal;text-align:center}
+.qr{margin:auto 0;padding:12px;background:#fff;border-radius:14px;width:min(100%,240px);line-height:0}
+.qr img{display:block;width:100%;height:auto;aspect-ratio:1}
+.don-meta{margin-top:-4px;font-size:.8rem;color:var(--text-3);letter-spacing:.01em}
+.don-pay{display:flex;flex-direction:column;gap:12px;width:100%;margin:auto 0}
+.don-num{margin:0;padding:16px 10px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-2);color:var(--text);
+  font-family:var(--font-head);font-weight:600;font-size:clamp(1.1rem,5vw,1.32rem);letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .dlg{width:min(100% - 32px,400px);margin:auto;border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--surface-2);color:var(--text);padding:30px 24px 26px;text-align:center}
 .dlg::backdrop{background:rgba(13,5,9,.8)}

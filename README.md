@@ -20,12 +20,12 @@ Bagian **Harga (paket) dan grup WhatsApp sudah dihapus** 27 Des 2026 — jangan 
 
 ## Donasi (`#donasi`, 27 Des 2026)
 
-- Kartu **QRIS** — sekarang masih tombol nonaktif "Donasi QRIS segera". Begitu gambar QRIS dikirim pemilik: simpan ke `assets/img/qris.png`, ganti `<span class="btn btn-soon" …>Donasi QRIS segera</span>` jadi `<img src="assets/img/qris.png" alt="Kode QRIS donasi OPhoneLive" width="360" height="360">` (boleh tetap dibungkus `<details>` bila gambarnya besar).
-- Kartu **DANA** — nomor **0812-2015-6169** a.n. Munawar Tamimi. Tombol "Donasi DANA" membuka `<dialog id="dlgDana">` (`showModal`), tombol di dalamnya menyalin `081220156169` ke clipboard; bila clipboard ditolak, pesan "Salin manual: …" muncul.
+- Kartu **QRIS** — gambar kode QRIS asli (dari pemilik, 27 Des 2026) di `assets/img/qris.png` (600×600, hitam-putih, quiet zone 4 modul, merchant TAMI MEDIA). Ditampilkan dalam kotak putih `.qr` (maks 240px) supaya kontras pindai terjaga.
+- Kartu **DANA** — nomor **0812-2015-6169** a.n. Munawar Tamimi, ditampilkan besar di `.don-num`. Tombol "Donasi DANA" membuka `<dialog id="dlgDana">` (`showModal`), tombol di dalamnya menyalin `081220156169` ke clipboard; bila clipboard ditolak, pesan "Salin manual: …" muncul.
 - Tautan `#donasi` ada di nav, drawer HP, dan footer.
 - Nomor berasal dari data surat lamaran (ingatan sesi lama), sudah dikonfirmasi pemilik 27 Des 2026.
 
-Catatan struktur: tidak ada `.kicker` (label kecil di atas heading), tidak ada `<br>` paksa di heading (`text-wrap: balance` yang mengatur), tinggi tombol minimal 44px, dan `#fitur` memakai daftar bergaris (bukan kartu) dengan judul menempel di kiri pada ≥1100px. Tidak ada kartu CTA penutup (`.cta-end`) — dihapus atas permintaan; halaman berakhir di FAQ lalu footer.
+Catatan struktur: tidak ada `.kicker` (label kecil di atas heading), tidak ada `<br>` paksa di heading (`text-wrap: balance` yang mengatur), tinggi tombol minimal 44px, dan `#fitur` memakai daftar bergaris (bukan kartu) dengan judul menempel di kiri pada ≥1100px. Tidak ada kartu CTA penutup (`.cta-end`) — dihapus atas permintaan; halaman berakhir di FAQ, bagian Donasi, lalu footer.
 
 ## Mengubah tautan unduhan
 
