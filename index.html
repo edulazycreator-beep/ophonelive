@@ -38,7 +38,6 @@
       <a href="#fitur">Fitur</a>
       <a href="#sumber">Sumber</a>
       <a href="#subtitle">Subtitle</a>
-      <a href="#harga">Harga</a>
       <a href="#unduh">Unduh</a>
     </nav>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer">
@@ -49,7 +48,6 @@
     <a href="#fitur">Fitur</a>
     <a href="#sumber">Sumber</a>
     <a href="#subtitle">Subtitle</a>
-    <a href="#harga">Harga</a>
     <a href="#unduh">Unduh</a>
   </div>
   <div class="scrim" id="scrim" hidden></div>
@@ -248,82 +246,8 @@
     </div>
   </section>
 
-  <!-- HARGA -->
-  <section class="sec" id="harga">
-    <div class="wrap">
-      <header class="sec-head">
-        <h2>Aplikasi bisa didapatkan secara <em>Gratis</em>!</h2>
-        <p class="sec-lead">Tidak ada biaya yang dibebankan. Kalau kamu mau, cukup sawer saja seikhlasnya untuk kebutuhan operasional pengembangan.</p>
-      </header>
-
-      <div class="price-grid">
-        <article class="plan plan-free">
-          <p class="plan-badge">Semua fitur terbuka</p>
-          <h3>Gratis</h3>
-          <p class="plan-price"><b>Rp 0</b><span>selamanya</span></p>
-          <p class="plan-desc">Seluruh fitur di halaman ini sudah termasuk, dan semuanya jalan di perangkatmu sendiri.</p>
-          <ul class="plan-list">
-            <li><b>4 sumber video</b> — kamera HP, capture card USB, kamera Wi-Fi, NDI</li>
-            <li><b>6 jalur streaming</b> — RTMP, RTMPS, SRT, RTSP, HTTP-FLV, NDI</li>
-            <li><b>Overlay, scene, dan subtitle live</b> tanpa batas jumlah</li>
-            <li><b>Rekam lokal MP4</b> sambil siaran tetap berjalan</li>
-            <li><b>Tanpa akun, tanpa iklan</b>, tanpa server perantara</li>
-            <li><b>Gratis selamanya</b> — tanpa paket berbayar dan tanpa fitur terkunci</li>
-          </ul>
-          <a class="btn btn-primary" href="#unduh">Unduh APK</a>
-          <p class="plan-foot">Android 8.0+ · 70,5 MB · build 70</p>
-        </article>
-
-        <article class="plan plan-donate">
-          <p class="plan-badge plan-badge-alt">Opsional</p>
-          <h3>Traktir pengembang</h3>
-          <p class="plan-price"><b>Seikhlasnya</b></p>
-          <p class="plan-desc">Bantu biaya perangkat uji coba, build APK, dan waktu pengembangan berikutnya.</p>
-          <div class="donate">
-            <p class="donate-title" id="donate-title">Pilih nominal</p>
-            <div class="amounts" role="radiogroup" aria-labelledby="donate-title">
-              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="0">Rp 0</button>
-              <button type="button" class="amt-opt" role="radio" aria-checked="true" data-amount="5000">Rp 5.000</button>
-              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="10000">Rp 10.000</button>
-              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="25000">Rp 25.000</button>
-              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="100000">Rp 100.000</button>
-              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="250000">Rp 250.000</button>
-              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="500000">Rp 500.000</button>
-              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="1000000">Rp 1.000.000</button>
-              <button type="button" class="amt-opt amt-custom" role="radio" aria-checked="false" data-amount="custom">Custom</button>
-            </div>
-            <div class="custom-box" id="customBox" hidden>
-              <label for="customAmount">Nominal lain (Rp)</label>
-              <input class="custom-input" id="customAmount" type="text" inputmode="numeric" placeholder="contoh: 75.000" autocomplete="off" aria-describedby="customHelp">
-              <p class="custom-help" id="customHelp">Tulis angkanya saja, misalnya 75000</p>
-            </div>
-            <ul class="plan-list">
-              <li>Kirim sekali atau berulang, nominal bebas</li>
-              <li>QRIS, GoPay, OVO, DANA, dan transfer bank lewat Saweria</li>
-              <li>Tidak membuka fitur tambahan — paket Gratis sudah lengkap</li>
-            </ul>
-            <a class="btn btn-line" id="donateBtn" href="https://saweria.co/wartamimi" target="_blank" rel="noopener">Traktir Rp 5.000 lewat Saweria</a>
-            <p class="donate-hint" id="donateHint" aria-live="polite">Nominalnya otomatis disalin saat tombol ditekan — tinggal tempel di kolom nominal di halaman Saweria.</p>
-            <p class="plan-foot">50% untuk keperluan pengembangan, sisanya untuk keperluan pribadi.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="talk">
-        <div class="talk-copy">
-          <p class="talk-title">Diskusi di sini:</p>
-          <p>Ada pertanyaan soal siaran, minta fitur, atau mau lapor bug? Gabung ke grup OPhoneLive.</p>
-        </div>
-        <a class="btn btn-line" href="https://chat.whatsapp.com/Ghshc3MMuxD614v5cpaTFd?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.4c.3-.6.7-.6 1-.1l.7 1.3c.2.4.1.7-.2 1l-.4.5c.6 1.2 1.4 2 2.6 2.6l.5-.4c.3-.3.6-.4 1-.2l1.3.7c.5.3.5.7-.1 1-1 .5-2 .4-3.3-.3-1.6-.9-2.9-2.2-3.7-3.8-.5-1.1-.4-2.1.1-2.9" fill="currentColor"/></svg>
-          Group WhatsApp (OPhoneLive)
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- UNDUH -->
-  <section class="sec sec-alt" id="unduh">
+  <section class="sec" id="unduh">
     <div class="wrap dl">
       <div class="dl-copy">
         <h2>Pasang, izinkan kamera, langsung <em>siaran</em>.</h2>
@@ -332,7 +256,7 @@
           <a class="btn btn-primary" href="https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhoneLive-0.1.0-debug-70.apk">Unduh APK debug (build 70)</a>
           <span class="btn btn-soon" aria-disabled="true">Unduh APK di Play Store (coming soon)</span>
         </div>
-        <p class="mini">70,5 MB · 27 Desember 2026 · build debug untuk uji coba. Kabar rilis Play Store diumumkan di <a href="https://chat.whatsapp.com/Ghshc3MMuxD614v5cpaTFd?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Group WhatsApp</a>.</p>
+        <p class="mini">70,5 MB · 27 Desember 2026 · build debug untuk uji coba. Versi stabil menyusul di Google Play.</p>
       </div>
       <dl class="spec">
         <div><dt>Android</dt><dd>8.0 Oreo ke atas (minSdk 26)</dd></div>
@@ -344,14 +268,14 @@
   </section>
 
   <!-- FAQ -->
-  <section class="sec" id="tanya">
+  <section class="sec sec-alt" id="tanya">
     <div class="wrap narrow">
       <header class="sec-head">
         <h2>Yang sering ditanya.</h2>
       </header>
       <details>
         <summary>Apakah butuh akun atau langganan?</summary>
-        <p>Tidak. Semua fitur gratis dan aplikasi jalan di perangkat, tanpa akun, tanpa server perantara. Kamu hanya butuh URL dan kunci stream dari platform tujuan. Kalau ingin mendukung pengembangan, ada <a href="#harga">traktiran sukarela</a>.</p>
+        <p>Tidak. Semua fitur gratis dan aplikasi jalan di perangkat, tanpa akun, tanpa server perantara. Kamu hanya butuh URL dan kunci stream dari platform tujuan.</p>
       </details>
       <details>
         <summary>Bisa siaran ke TikTok atau Instagram?</summary>
@@ -391,9 +315,7 @@
       <a href="#fitur">Fitur</a>
       <a href="#sumber">Sumber</a>
       <a href="#subtitle">Subtitle</a>
-      <a href="#harga">Harga</a>
       <a href="#unduh">Unduh</a>
-      <a href="https://chat.whatsapp.com/Ghshc3MMuxD614v5cpaTFd?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Grup WhatsApp</a>
     </nav>
   </div>
   <p class="foot-note wrap">NDI® adalah merek dagang terdaftar milik Vizrt NDI AB. OPhoneLive tidak berafiliasi dengan TikTok, Instagram, atau platform lain yang disebut.</p>

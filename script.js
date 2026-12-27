@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  var kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /* --- menu HP --- */
   var burger = document.getElementById('burger');
   var drawer = document.getElementById('drawer');
@@ -35,8 +37,61 @@
     });
   }
 
-  /* --- garis nav saat digulir --- */
+  /* --- gulir halus untuk semua tautan anchor --- */
   var nav = document.getElementById('nav');
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) !== '#' || href.length < 2) return;
+    if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    var tujuan = document.getElementById(href.slice(1));
+    if (!tujuan) return;
+    e.preventDefault();
+    var tinggi = nav ? nav.getBoundingClientRect().height : 0;
+    var atas = href === '#utama' ? 0 : tujuan.getBoundingClientRect().top + window.pageYOffset - tinggi - 12;
+    window.scrollTo({ top: Math.max(0, atas), behavior: kurangiGerak ? 'auto' : 'smooth' });
+    if (window.history && window.history.pushState) window.history.pushState(null, '', href);
+  });
+
+  window.addEventListener('popstate', function () {
+    var id = (location.hash || '').slice(1);
+    if (!id) return;
+    var tujuan = document.getElementById(id);
+    if (!tujuan) return;
+    var tinggi = nav ? nav.getBoundingClientRect().height : 0;
+    var atas = Math.max(0, tujuan.getBoundingClientRect().top + window.pageYOffset - tinggi - 12);
+    window.scrollTo({ top: atas, behavior: kurangiGerak ? 'auto' : 'smooth' });
+  });
+
+  /* --- elemen muncul bertahap saat digulir --- */
+  /* hero tidak ikut: elemen di layar pertama harus tampil seketika (LCP) */
+  var PILIH = '.stat, .sec-head, .card, .src, .split-copy > *, .sub-demo, .steps li, .dl-copy > *, .spec > div, details, .cta-end-in, .talk';
+  var simpul = document.querySelectorAll(PILIH);
+  if (simpul.length && !kurangiGerak && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-on');
+    var hitung = new Map();
+    Array.prototype.forEach.call(simpul, function (el) {
+      var induk = el.parentNode;
+      var ke = hitung.get(induk) || 0;
+      hitung.set(induk, ke + 1);
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--d', String(Math.min(ke, 5)));
+    });
+    var pengamat = new IntersectionObserver(function (entri) {
+      entri.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        pengamat.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+    Array.prototype.forEach.call(simpul, function (el) {
+      if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-in');
+      else pengamat.observe(el);
+    });
+  }
+
+  /* --- garis nav saat digulir --- */
   var onScroll = function () {
     if (!nav) return;
     nav.style.boxShadow = window.scrollY > 8 ? '0 12px 30px -18px rgba(0,0,0,.9)' : 'none';
@@ -75,105 +130,6 @@
         cap.style.opacity = '1';
       }, 320);
     }, 3500);
-  }
-
-  /* --- pemilih nominal donasi (Saweria) --- */
-  var opts = Array.prototype.slice.call(document.querySelectorAll('.amt-opt'));
-  var donateBtn = document.getElementById('donateBtn');
-  var donateHint = document.getElementById('donateHint');
-  var customBox = document.getElementById('customBox');
-  var customInput = document.getElementById('customAmount');
-  var SAWERIA = 'https://saweria.co/wartamimi';
-  var HINT_DETAIL = 'Nominalnya disalin otomatis saat tombol ditekan — tinggal tempel di kolom nominal di halaman Saweria.';
-  var HINT_KOSONG = 'Isi nominalnya dulu, misalnya 75000, supaya bisa disalin otomatis.';
-  var HINT_GAGAL = 'Penyalinan otomatis tidak diizinkan browser ini. Salin nominalnya manual, lalu tempel di halaman Saweria.';
-  var nominal = 5000;
-  var MAKS_DIGIT = 7;
-
-  var rupiah = function (n) {
-    return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  };
-  var setHint = function (teks) {
-    if (donateHint) donateHint.textContent = teks;
-  };
-  var bacaCustom = function () {
-    var angka = parseInt(String(customInput && customInput.value || '').replace(/[^\d]/g, ''), 10);
-    return isNaN(angka) || angka <= 0 ? -1 : angka;
-  };
-
-  var atur = function () {
-    if (!donateBtn) return;
-    if (nominal === 0) {
-      donateBtn.textContent = 'Unduh APK gratis';
-      donateBtn.href = '#unduh';
-      donateBtn.removeAttribute('target');
-      donateBtn.removeAttribute('rel');
-      setHint('Tanpa donasi — aplikasinya tetap gratis. Tekan tombol untuk mengunduh APK.');
-    } else if (nominal > 0) {
-      donateBtn.href = SAWERIA;
-      donateBtn.target = '_blank';
-      donateBtn.rel = 'noopener';
-      donateBtn.textContent = 'Traktir ' + rupiah(nominal) + ' lewat Saweria';
-      setHint(HINT_DETAIL);
-    } else {
-      donateBtn.href = SAWERIA;
-      donateBtn.target = '_blank';
-      donateBtn.rel = 'noopener';
-      donateBtn.textContent = 'Buka Saweria';
-      setHint(HINT_KOSONG);
-    }
-  };
-
-  if (opts.length && donateBtn) {
-    var pilih = function (opt) {
-      opts.forEach(function (o) { o.setAttribute('aria-checked', 'false'); });
-      opt.setAttribute('aria-checked', 'true');
-      var nilai = opt.getAttribute('data-amount');
-      if (nilai === 'custom') {
-        if (customBox) customBox.hidden = false;
-        nominal = bacaCustom();
-        if (customInput) customInput.focus();
-      } else {
-        if (customBox) customBox.hidden = true;
-        nominal = parseInt(nilai, 10) || 0;
-      }
-      atur();
-    };
-
-    opts.forEach(function (opt, i) {
-      opt.addEventListener('click', function () { pilih(opt); });
-      opt.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        var next = opts[(i + (e.key === 'ArrowRight' ? 1 : opts.length - 1)) % opts.length];
-        next.focus();
-        pilih(next);
-      });
-    });
-
-    if (customInput) {
-      customInput.addEventListener('input', function () {
-        var bersih = String(customInput.value).replace(/[^\d]/g, '').replace(/^0+/, '').slice(0, MAKS_DIGIT);
-        if (bersih !== customInput.value) customInput.value = bersih;
-        nominal = bacaCustom();
-        atur();
-      });
-    }
-
-    donateBtn.addEventListener('click', function () {
-      if (nominal <= 0) return;
-      if (!(navigator.clipboard && navigator.clipboard.writeText)) {
-        setHint(HINT_GAGAL);
-        return;
-      }
-      navigator.clipboard.writeText(String(nominal)).then(function () {
-        setHint(rupiah(nominal) + ' sudah disalin. Tempel di kolom nominal di halaman Saweria, lalu isi nama dan pesanmu.');
-      }, function () {
-        setHint(HINT_GAGAL);
-      });
-    });
-
-    atur();
   }
 
 })();
