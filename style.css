@@ -235,6 +235,25 @@ summary::after{content:'+';position:absolute;right:22px;top:50%;transform:transl
 details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 
+/* ---------- DONASI ---------- */
+.don-grid{display:grid;gap:14px}
+.don{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:24px}
+.don h3{font-size:1.15rem}
+.don p{color:var(--text-2);font-size:.94rem;max-width:32em}
+.don b{color:var(--text);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.don .btn{margin-top:4px;white-space:normal;text-align:center}
+
+.dlg{width:min(100% - 32px,400px);margin:auto;border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--surface-2);color:var(--text);padding:30px 24px 26px;text-align:center}
+.dlg::backdrop{background:rgba(13,5,9,.8)}
+.dlg-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--text-3);font-size:1.6rem;line-height:1;cursor:pointer}
+.dlg-x:hover{color:var(--text);background:var(--surface)}
+.dlg h3{font-size:1.2rem;margin-bottom:10px}
+.dlg-lead{color:var(--text-2);font-size:.92rem}
+.dlg-lead b{color:var(--text);font-weight:600}
+.dlg-num{font-family:var(--font-head);font-weight:700;font-size:1.7rem;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin:14px 0 18px;user-select:all}
+.dlg-hint{min-height:1.2em;font-size:.84rem;color:var(--accent-soft)}
+.dlg-foot{margin-top:12px;padding-top:14px;border-top:1px solid var(--border);font-size:.82rem;color:var(--text-3)}
+
 /* ---------- ANIMASI GULIR ---------- */
 /* elemen muncul pelan saat masuk layar; hanya aktif bila JS menambahkan .reveal-on */
 .reveal-on [data-reveal]{opacity:0;transform:translateY(22px);
@@ -262,6 +281,7 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 }
 
 @media (min-width:620px){
+  .don-grid{grid-template-columns:1fr 1fr}
   .strip-in{grid-template-columns:repeat(4,1fr)}
   .stat{border-bottom:0;border-right:1px solid var(--border)}
   .stat:nth-child(2n){border-right:1px solid var(--border)}

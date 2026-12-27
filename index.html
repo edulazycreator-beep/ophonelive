@@ -39,6 +39,7 @@
       <a href="#sumber">Sumber</a>
       <a href="#subtitle">Subtitle</a>
       <a href="#unduh">Unduh</a>
+      <a href="#donasi">Donasi</a>
     </nav>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer">
       <span></span><span></span><span></span>
@@ -49,6 +50,7 @@
     <a href="#sumber">Sumber</a>
     <a href="#subtitle">Subtitle</a>
     <a href="#unduh">Unduh</a>
+    <a href="#donasi">Donasi</a>
   </div>
   <div class="scrim" id="scrim" hidden></div>
 </header>
@@ -292,7 +294,39 @@
     </div>
   </section>
 
+  <!-- DONASI -->
+  <section class="sec" id="donasi">
+    <div class="wrap narrow">
+      <header class="sec-head">
+        <h2>Kalau terbantu, <em>sawer</em> seikhlasnya.</h2>
+        <p class="sec-lead">OPhoneLive gratis dan tanpa iklan. Donasi dipakai untuk biaya pengembangan dan operasional aplikasi.</p>
+      </header>
+      <div class="don-grid">
+        <article class="don">
+          <h3>QRIS</h3>
+          <p>Pindai kode QR dari aplikasi bank atau e-wallet apa pun yang mendukung QRIS.</p>
+          <span class="btn btn-soon" aria-disabled="true">Donasi QRIS segera</span>
+        </article>
+        <article class="don">
+          <h3>DANA</h3>
+          <p>Kirim langsung ke nomor DANA <b>0812-2015-6169</b> a.n. Munawar Tamimi.</p>
+          <button class="btn btn-line" type="button" data-dlg="dlgDana" aria-haspopup="dialog">Donasi DANA</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<dialog class="dlg" id="dlgDana" aria-labelledby="dlgDanaTitle">
+  <form method="dialog"><button class="dlg-x" aria-label="Tutup">&times;</button></form>
+  <h3 id="dlgDanaTitle">Donasi lewat DANA</h3>
+  <p class="dlg-lead">Kirim ke nomor DANA berikut, a.n. <b>Munawar Tamimi</b>.</p>
+  <p class="dlg-num" id="danaNum">0812 2015 6169</p>
+  <button class="btn btn-primary" type="button" id="copyDana">Salin nomor DANA</button>
+  <p class="dlg-hint" id="danaHint" role="status"></p>
+  <p class="dlg-foot">Buka aplikasi DANA &rarr; Kirim &rarr; tempel nomor di atas.</p>
+</dialog>
 
 <footer class="foot">
   <div class="wrap foot-in">
@@ -305,6 +339,7 @@
       <a href="#sumber">Sumber</a>
       <a href="#subtitle">Subtitle</a>
       <a href="#unduh">Unduh</a>
+      <a href="#donasi">Donasi</a>
     </nav>
   </div>
   <p class="foot-note wrap">NDI® adalah merek dagang terdaftar milik Vizrt NDI AB. OPhoneLive tidak berafiliasi dengan TikTok, Instagram, atau platform lain yang disebut.</p>

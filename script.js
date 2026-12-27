@@ -66,7 +66,7 @@
 
   /* --- elemen muncul bertahap saat digulir --- */
   /* hero tidak ikut: elemen di layar pertama harus tampil seketika (LCP) */
-  var PILIH = '.stat, .sec-head, .card, .src, .split-copy > *, .sub-demo, .steps li, .dl-copy > *, .spec > div, details';
+  var PILIH = '.stat, .sec-head, .card, .src, .split-copy > *, .sub-demo, .steps li, .dl-copy > *, .spec > div, details, .don';
   var simpul = document.querySelectorAll(PILIH);
   if (simpul.length && !kurangiGerak && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('reveal-on');
@@ -88,6 +88,45 @@
     Array.prototype.forEach.call(simpul, function (el) {
       if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-in');
       else pengamat.observe(el);
+    });
+  }
+
+  /* --- dialog donasi --- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dlg]'), function (tombol) {
+    tombol.addEventListener('click', function () {
+      var dlg = document.getElementById(tombol.getAttribute('data-dlg'));
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      if (dlg.open) return;
+      dlg.showModal();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('dialog.dlg'), function (dlg) {
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg) dlg.close();
+    });
+  });
+
+  /* --- salin nomor DANA --- */
+  var salin = document.getElementById('copyDana');
+  var danaHint = document.getElementById('danaHint');
+  var danaNum = document.getElementById('danaNum');
+  if (salin && danaNum) {
+    var pesan = function (teks) {
+      if (!danaHint) return;
+      danaHint.textContent = teks;
+      clearTimeout(pesan._t);
+      pesan._t = setTimeout(function () { danaHint.textContent = ''; }, 3000);
+    };
+    var nomor = danaNum.textContent.replace(/\s+/g, '');
+    salin.addEventListener('click', function () {
+      var gagal = function () { pesan('Salin manual: ' + nomor); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(nomor).then(function () {
+          pesan('Nomor ' + nomor + ' sudah disalin.');
+        }, gagal);
+      } else {
+        gagal();
+      }
     });
   }
 
