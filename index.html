@@ -16,7 +16,9 @@
 <meta property="og:url" content="https://edulazycreator-beep.github.io/ophonelive/">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +31,7 @@
   <div class="wrap nav-in">
     <a class="brand" href="#utama" aria-label="OPhoneLive, ke atas">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="10" fill="#519d48"/><circle cx="16" cy="16" r="6.2" fill="#14080e"/><circle cx="16" cy="16" r="2.6" fill="#519d48"/><path d="M9 22.5c1.8 1.6 4.2 2.5 7 2.5s5.2-.9 7-2.5" stroke="#14080e" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="9" r="2.2" fill="#ff3b30"/></svg>
+        <img src="assets/img/logo.png" alt="" width="36" height="36">
       </span>
       <span class="brand-text">OPhone<span>Live</span></span>
     </a>
@@ -39,7 +41,6 @@
       <a href="#subtitle">Subtitle</a>
       <a href="#harga">Harga</a>
       <a href="#unduh">Unduh</a>
-      <a class="btn btn-ghost btn-sm" href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer">
       <span></span><span></span><span></span>
@@ -51,7 +52,6 @@
     <a href="#subtitle">Subtitle</a>
     <a href="#harga">Harga</a>
     <a href="#unduh">Unduh</a>
-    <a href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener">GitHub</a>
   </div>
   <div class="scrim" id="scrim" hidden></div>
 </header>
@@ -275,7 +275,7 @@
             <li><b>Overlay, scene, dan subtitle live</b> tanpa batas jumlah</li>
             <li><b>Rekam lokal MP4</b> sambil siaran tetap berjalan</li>
             <li><b>Tanpa akun, tanpa iklan</b>, tanpa server perantara</li>
-            <li><b>Sumber terbuka</b> — kode dan riwayat build ada di GitHub</li>
+            <li><b>Gratis selamanya</b> — tanpa paket berbayar dan tanpa fitur terkunci</li>
           </ul>
           <a class="btn btn-primary" href="#unduh">Unduh APK</a>
           <p class="plan-foot">Android 8.0+ · 70,5 MB · build 70</p>
@@ -286,33 +286,46 @@
           <h3>Traktir pengembang</h3>
           <p class="plan-price"><b>Seikhlasnya</b></p>
           <p class="plan-desc">Bantu biaya perangkat uji coba, build APK, dan waktu pengembangan berikutnya.</p>
-          <ul class="amt" aria-label="Contoh nominal">
-            <li>Rp 10.000</li><li>Rp 25.000</li><li>Rp 50.000</li><li>Rp 100.000</li>
-          </ul>
-          <ul class="plan-list">
-            <li>Nominal bebas, kirim sekali atau berulang</li>
-            <li>QRIS, GoPay, OVO, DANA, dan transfer bank lewat Saweria</li>
-            <li>Tidak membuka fitur tambahan — paket Gratis sudah lengkap</li>
-            <li>Nama pemberi dukungan tidak wajib ditampilkan</li>
-          </ul>
-          <a class="btn btn-line" href="https://saweria.co/wartamimi" target="_blank" rel="noopener">Traktir lewat Saweria</a>
-          <p class="plan-foot">50% untuk keperluan pengembangan, sisanya untuk keperluan pribadi.</p>
+          <div class="donate">
+            <p class="donate-title" id="donate-title">Pilih nominal</p>
+            <div class="amounts" role="radiogroup" aria-labelledby="donate-title">
+              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="0">Rp 0</button>
+              <button type="button" class="amt-opt" role="radio" aria-checked="true" data-amount="5000">Rp 5.000</button>
+              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="10000">Rp 10.000</button>
+              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="25000">Rp 25.000</button>
+              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="100000">Rp 100.000</button>
+              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="250000">Rp 250.000</button>
+              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="500000">Rp 500.000</button>
+              <button type="button" class="amt-opt" role="radio" aria-checked="false" data-amount="1000000">Rp 1.000.000</button>
+              <button type="button" class="amt-opt amt-custom" role="radio" aria-checked="false" data-amount="custom">Custom</button>
+            </div>
+            <div class="custom-box" id="customBox" hidden>
+              <label for="customAmount">Nominal lain (Rp)</label>
+              <input class="custom-input" id="customAmount" type="text" inputmode="numeric" placeholder="contoh: 75.000" autocomplete="off" aria-describedby="customHelp">
+              <p class="custom-help" id="customHelp">Tulis angkanya saja, misalnya 75000</p>
+            </div>
+            <ul class="plan-list">
+              <li>Kirim sekali atau berulang, nominal bebas</li>
+              <li>QRIS, GoPay, OVO, DANA, dan transfer bank lewat Saweria</li>
+              <li>Tidak membuka fitur tambahan — paket Gratis sudah lengkap</li>
+            </ul>
+            <a class="btn btn-line" id="donateBtn" href="https://saweria.co/wartamimi" target="_blank" rel="noopener">Traktir Rp 5.000 lewat Saweria</a>
+            <p class="donate-hint" id="donateHint" aria-live="polite">Nominalnya otomatis disalin saat tombol ditekan — tinggal tempel di kolom nominal di halaman Saweria.</p>
+            <p class="plan-foot">50% untuk keperluan pengembangan, sisanya untuk keperluan pribadi.</p>
+          </div>
         </article>
       </div>
 
-      <article class="maker">
-        <p class="kicker">Tentang pengembang</p>
-        <p>Pengembangan aplikasi dilakukan oleh perseorangan, dibantu oleh AI Claude dan Deepseek.</p>
-        <p>Saya Munawar Tamimi sebagai perancang berharap aplikasi ini bisa membantu dan bermanfaat untuk teman-teman Broadcasting di luar sana. 50% dari donasi akan saya gunakan untuk keperluan pengembangan, dan sisanya digunakan untuk keperluan pribadi.</p>
-        <p class="maker-thanks">Terima kasih sudah berani mencoba.</p>
-        <div class="maker-cta">
-          <p class="maker-label">Diskusi di sini:</p>
-          <a class="btn btn-line" href="https://chat.whatsapp.com/Ghshc3MMuxD614v5cpaTFd?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.4c.3-.6.7-.6 1-.1l.7 1.3c.2.4.1.7-.2 1l-.4.5c.6 1.2 1.4 2 2.6 2.6l.5-.4c.3-.3.6-.4 1-.2l1.3.7c.5.3.5.7-.1 1-1 .5-2 .4-3.3-.3-1.6-.9-2.9-2.2-3.7-3.8-.5-1.1-.4-2.1.1-2.9" fill="currentColor"/></svg>
-            Group WhatsApp (OPhoneLive)
-          </a>
+      <div class="talk">
+        <div class="talk-copy">
+          <p class="talk-title">Diskusi di sini:</p>
+          <p>Ada pertanyaan soal siaran, minta fitur, atau mau lapor bug? Gabung ke grup OPhoneLive.</p>
         </div>
-      </article>
+        <a class="btn btn-line" href="https://chat.whatsapp.com/Ghshc3MMuxD614v5cpaTFd?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.4c.3-.6.7-.6 1-.1l.7 1.3c.2.4.1.7-.2 1l-.4.5c.6 1.2 1.4 2 2.6 2.6l.5-.4c.3-.3.6-.4 1-.2l1.3.7c.5.3.5.7-.1 1-1 .5-2 .4-3.3-.3-1.6-.9-2.9-2.2-3.7-3.8-.5-1.1-.4-2.1.1-2.9" fill="currentColor"/></svg>
+          Group WhatsApp (OPhoneLive)
+        </a>
+      </div>
     </div>
   </section>
 
@@ -322,19 +335,17 @@
       <div class="dl-copy">
         <p class="kicker">Unduh</p>
         <h2>Pasang, izinkan kamera,<br>langsung <em>siaran</em>.</h2>
-        <p>APK dibangun otomatis oleh GitHub Actions setiap kali kode berubah. Varian <b>debug</b> bisa dipasang berdampingan dengan versi rilis; varian <b>release</b> lebih kecil tapi perlu ditandatangani dengan kunci sendiri.</p>
+        <p>APK di bawah ini adalah build <b>uji coba</b> yang bisa dipasang sekarang. Versi stabil sedang disiapkan untuk Google Play, jadi pembaruan nanti cukup lewat Play Store.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhoneLive-0.1.0-debug-70.apk">Unduh APK debug (build 70)</a>
-          <a class="btn btn-line" href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener">Lihat kode di GitHub</a>
+          <span class="btn btn-soon" aria-disabled="true">Unduh APK di Play Store (coming soon)</span>
         </div>
-        <p class="mini">70,5 MB · 27 Desember 2026 · build debug bertanda tangan debug key, untuk uji coba. Build lebih baru ada di halaman <a href="https://github.com/edulazycreator-beep/YukLive/releases" target="_blank" rel="noopener">Releases</a>.</p>
+        <p class="mini">70,5 MB · 27 Desember 2026 · build debug untuk uji coba. Kabar rilis Play Store diumumkan di <a href="#harga">Group WhatsApp</a>.</p>
       </div>
       <dl class="spec">
         <div><dt>Android</dt><dd>8.0 Oreo ke atas (minSdk 26)</dd></div>
         <div><dt>Arsitektur</dt><dd>arm64-v8a &amp; armeabi-v7a</dd></div>
         <div><dt>Ukuran</dt><dd>±65 MB (debug)</dd></div>
-        <div><dt>Paket</dt><dd>com.yuklive.app</dd></div>
-        <div><dt>Lisensi</dt><dd>Gratis, sumber terbuka di GitHub</dd></div>
         <div><dt>Izin utama</dt><dd>Kamera, mikrofon, internet</dd></div>
       </dl>
     </div>
@@ -356,10 +367,6 @@
         <p>Bisa, selama kamu punya server URL dan stream key-nya. TikTok dan Instagram memberi URL baru tiap sesi — salin dari Live Producer atau Live Studio sebelum mulai.</p>
       </details>
       <details>
-        <summary>Kenapa namanya OPhoneLive, tapi paketnya com.yuklive.app?</summary>
-        <p>Aplikasi ini sebelumnya bernama YukLive. Nama paket dipertahankan supaya data dan pembaruan pengguna lama tidak terputus.</p>
-      </details>
-      <details>
         <summary>Subtitle jalan di HP lama?</summary>
         <p>Mesin subtitle Android butuh Android 13 ke atas untuk mendengar audio stream. Di versi lebih lama, pakai Vosk yang berjalan offline di perangkat.</p>
       </details>
@@ -375,7 +382,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <span class="brand-text">OPhone<span>Live</span></span>
+      <p class="foot-logo"><img src="assets/img/logo.png" alt="" width="36" height="36"><span class="brand-text">OPhone<span>Live</span></span></p>
       <p>Mulai siaran di mana pun dan kapan pun — gratis. Dibuat oleh Munawar Tamimi.</p>
     </div>
     <nav class="foot-nav" aria-label="Tautan footer">
@@ -385,7 +392,6 @@
       <a href="#harga">Harga</a>
       <a href="#unduh">Unduh</a>
       <a href="https://chat.whatsapp.com/Ghshc3MMuxD614v5cpaTFd?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Grup WhatsApp</a>
-      <a href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
   <p class="foot-note wrap">NDI® adalah merek dagang terdaftar milik Vizrt NDI AB. OPhoneLive tidak berafiliasi dengan TikTok, Instagram, atau platform lain yang disebut.</p>

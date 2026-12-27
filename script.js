@@ -77,4 +77,95 @@
     }, 3500);
   }
 
+  /* --- pemilih nominal donasi (Saweria) --- */
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.amt-opt'));
+  var donateBtn = document.getElementById('donateBtn');
+  var donateHint = document.getElementById('donateHint');
+  var customBox = document.getElementById('customBox');
+  var customInput = document.getElementById('customAmount');
+  var SAWERIA = 'https://saweria.co/wartamimi';
+  var HINT_DETAIL = 'Nominalnya disalin otomatis saat tombol ditekan — tinggal tempel di kolom nominal di halaman Saweria.';
+  var nominal = 5000;
+
+  var rupiah = function (n) {
+    return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  };
+  var setHint = function (teks) {
+    if (donateHint) donateHint.textContent = teks;
+  };
+  var bacaCustom = function () {
+    var angka = parseInt(String(customInput && customInput.value || '').replace(/[^\d]/g, ''), 10);
+    return isNaN(angka) || angka <= 0 ? -1 : angka;
+  };
+
+  var atur = function () {
+    if (!donateBtn) return;
+    if (nominal === 0) {
+      donateBtn.textContent = 'Unduh APK gratis';
+      donateBtn.href = '#unduh';
+      donateBtn.removeAttribute('target');
+      donateBtn.removeAttribute('rel');
+      setHint('Tanpa donasi — aplikasinya tetap gratis. Tekan tombol untuk mengunduh APK.');
+    } else if (nominal > 0) {
+      donateBtn.href = SAWERIA;
+      donateBtn.target = '_blank';
+      donateBtn.rel = 'noopener';
+      donateBtn.textContent = 'Traktir ' + rupiah(nominal) + ' lewat Saweria';
+      setHint(HINT_DETAIL);
+    } else {
+      donateBtn.href = SAWERIA;
+      donateBtn.target = '_blank';
+      donateBtn.rel = 'noopener';
+      donateBtn.textContent = 'Buka Saweria';
+      setHint('Tulis nominalnya dulu supaya bisa disalin, atau buka Saweria lalu isi sendiri di sana.');
+    }
+  };
+
+  if (opts.length && donateBtn) {
+    var pilih = function (opt) {
+      opts.forEach(function (o) { o.setAttribute('aria-checked', 'false'); });
+      opt.setAttribute('aria-checked', 'true');
+      var nilai = opt.getAttribute('data-amount');
+      if (nilai === 'custom') {
+        if (customBox) customBox.hidden = false;
+        nominal = bacaCustom();
+        if (customInput) customInput.focus();
+      } else {
+        if (customBox) customBox.hidden = true;
+        nominal = parseInt(nilai, 10) || 0;
+      }
+      atur();
+    };
+
+    opts.forEach(function (opt, i) {
+      opt.addEventListener('click', function () { pilih(opt); });
+      opt.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var next = opts[(i + (e.key === 'ArrowRight' ? 1 : opts.length - 1)) % opts.length];
+        next.focus();
+        pilih(next);
+      });
+    });
+
+    if (customInput) {
+      customInput.addEventListener('input', function () {
+        var bersih = String(customInput.value).replace(/[^\d]/g, '').slice(0, 10);
+        if (bersih !== customInput.value) customInput.value = bersih;
+        nominal = bacaCustom();
+        atur();
+      });
+    }
+
+    donateBtn.addEventListener('click', function () {
+      if (nominal > 0 && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(String(nominal)).then(function () {
+          setHint(rupiah(nominal) + ' sudah disalin. Tempel di kolom nominal di halaman Saweria, lalu isi nama dan pesanmu.');
+        }, function () {});
+      }
+    });
+
+    atur();
+  }
+
 })();
