@@ -13,10 +13,16 @@ SITE="$(cd "$(dirname "$0")/.." && pwd)"
 TUNGGU=0
 [ "${1:-}" = "--tunggu" ] && TUNGGU=1
 
+RESOLVERS="8.8.8.8 9.9.9.9 1.1.1.1 candra.ns.dnscloud.id dewi.ns.dnscloud.id"
 ada_ip() {
-  local n=0
+  local n=0 jawab
   for ip in $IPS; do
-    dig +short A "$DOMAIN" @1.1.1.1 2>/dev/null | grep -qx "$ip" && n=$((n+1))
+    for r in $RESOLVERS; do
+      jawab=$(timeout 8 dig +short A "$DOMAIN" @"$r" 2>/dev/null || true)
+      if printf '%s\n' "$jawab" | grep -qx "$ip"; then
+        n=$((n+1)); break
+      fi
+    done
   done
   echo "$n"
 }
