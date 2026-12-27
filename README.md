@@ -20,7 +20,7 @@ Bagian **Harga (paket) dan grup WhatsApp sudah dihapus** 27 Des 2026 — jangan 
 
 ## Donasi (`#donasi`, 27 Des 2026)
 
-- Kartu **QRIS** — gambar kode QRIS asli (dari pemilik, 27 Des 2026) di `assets/img/qris.png` (600×600, hitam-putih, quiet zone 4 modul, merchant TAMI MEDIA). Ditampilkan dalam kotak putih `.qr` (maks 240px) supaya kontras pindai terjaga.
+- Kartu **QRIS** — gambar kode QRIS asli (dari pemilik, 27 Des 2026) di `assets/img/qris.png` (600×600, hitam-putih, quiet zone 4 modul, merchant TAMI MEDIA). Ditampilkan dalam kotak putih `.qr` (maks 240px) supaya kontras pindai terjaga. **QRIS tidak langsung tampil**: kotaknya tertutup lapisan gelap bergaris dengan tombol **Tampilkan QRIS** di tengah; setelah ditekan, penutup tersapu (animasi `qrHapus` + kilau `qrSapu`) dan kode QR muncul tajam. Tombol hanya sekali pakai (tidak ada tombol sembunyikan lagi).
 - Kartu **DANA** — nomor **0812-2015-6169** a.n. Munawar Tamimi, ditampilkan besar di `.don-num`. Tombol "Donasi DANA" membuka `<dialog id="dlgDana">` (`showModal`), tombol di dalamnya menyalin `081220156169` ke clipboard; bila clipboard ditolak, pesan "Salin manual: …" muncul.
 - Tautan `#donasi` ada di nav, drawer HP, dan footer.
 - Nomor berasal dari data surat lamaran (ingatan sesi lama), sudah dikonfirmasi pemilik 27 Des 2026.
