@@ -8,7 +8,7 @@ Situs: https://edulazycreator-beep.github.io/ophonelive/
 
 | Berkas | Keterangan |
 |---|---|
-| `index.html` | Satu halaman: hero + mockup studio, fitur, sumber video, subtitle, alur 3 langkah, unduh APK, FAQ, CTA penutup `.cta-end` |
+| `index.html` | Satu halaman: hero + mockup studio, fitur, sumber video, subtitle, alur 3 langkah, unduh APK, FAQ |
 | `style.css` | Semua gaya, palet dari `ui/theme/Color.kt` aplikasi (`#14080e`, `#519d48`, `#9bd192`, `#ff3b30`) |
 | `script.js` | Menu HP (drawer + scrim), gulir halus untuk tautan anchor, animasi muncul saat digulir (`[data-reveal]` + IntersectionObserver), sorot kata subtitle, ganti caption mockup |
 | `assets/img/` | `logo.png` (ikon aplikasi 512²), `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `podcast.jpg`, `singer.jpg`, `og.jpg` (1200×630). `mascot.png` masih ada di folder tapi **tidak dipakai** (dihapus dari hero 27 Des 2026). |
@@ -18,7 +18,7 @@ HTML/CSS/JS murni, tanpa build step.
 
 Bagian **Harga, donasi (Saweria), dan grup WhatsApp sudah dihapus** 27 Des 2026 — jangan ditambahkan lagi tanpa diminta.
 
-Catatan struktur: tidak ada `.kicker` (label kecil di atas heading), tidak ada `<br>` paksa di heading (`text-wrap: balance` yang mengatur), tinggi tombol minimal 44px, dan `#fitur` memakai daftar bergaris (bukan kartu) dengan judul menempel di kiri pada ≥1100px. Setelah FAQ ada `.cta-end` (ajakan unduh penutup).
+Catatan struktur: tidak ada `.kicker` (label kecil di atas heading), tidak ada `<br>` paksa di heading (`text-wrap: balance` yang mengatur), tinggi tombol minimal 44px, dan `#fitur` memakai daftar bergaris (bukan kartu) dengan judul menempel di kiri pada ≥1100px. Tidak ada kartu CTA penutup (`.cta-end`) — dihapus atas permintaan; halaman berakhir di FAQ lalu footer.
 
 ## Mengubah tautan unduhan
 

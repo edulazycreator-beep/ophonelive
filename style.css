@@ -235,13 +235,6 @@ summary::after{content:'+';position:absolute;right:22px;top:50%;transform:transl
 details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 
-/* ---------- CTA PENUTUP ---------- */
-.cta-end{padding:0 0 72px}
-.cta-end-in{display:flex;flex-direction:column;gap:20px;padding:28px 24px;border:1px solid var(--border-strong);border-radius:var(--r-lg);background:linear-gradient(170deg,rgba(81,157,72,.14),var(--surface) 60%)}
-.cta-end-text{color:var(--text-2);font-size:1.02rem;max-width:48ch}
-.cta-end-text b{color:var(--text);font-weight:600}
-.cta-end .btn{white-space:normal;line-height:1.25;text-align:center}
-
 /* ---------- ANIMASI GULIR ---------- */
 /* elemen muncul pelan saat masuk layar; hanya aktif bila JS menambahkan .reveal-on */
 .reveal-on [data-reveal]{opacity:0;transform:translateY(22px);
@@ -266,8 +259,6 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   .hero-marks i{width:18px;height:18px}
   .hero-cta{margin-top:26px}
   .hero-cta .btn{flex:1 1 100%}
-  .cta-end-in{padding:24px 20px}
-  .cta-end .btn{width:100%}
 }
 
 @media (min-width:620px){
@@ -278,8 +269,6 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   .cards,.src-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(3,1fr)}
   .foot-in{flex-direction:row;justify-content:space-between;align-items:flex-start}
-  .cta-end-in{flex-direction:row;align-items:center;justify-content:space-between;gap:32px;padding:30px 34px}
-  .cta-end .btn{flex:none}
 }
 
 @media (min-width:900px){
