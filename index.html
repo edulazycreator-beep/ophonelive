@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPhoneLive — Live streaming dari HP, capture card, atau Wi-Fi</title>
+<meta name="description" content="OPhoneLive adalah aplikasi Android untuk live streaming dari kamera HP, capture card USB, atau input Wi-Fi lengkap dengan overlay grafis dan subtitle otomatis yang terbakar ke stream. RTMP, RTMPS, SRT, RTSP.">
+<meta name="theme-color" content="#14080e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OPhoneLive — Studio siaran di dalam HP">
+<meta property="og:description" content="Live streaming dari kamera HP, capture card USB, atau jaringan Wi-Fi. Overlay grafis, subtitle otomatis, rekam lokal.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke konten</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#utama" aria-label="OPhoneLive, ke atas">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="10" fill="#519d48"/><circle cx="16" cy="16" r="6.2" fill="#14080e"/><circle cx="16" cy="16" r="2.6" fill="#519d48"/><path d="M9 22.5c1.8 1.6 4.2 2.5 7 2.5s5.2-.9 7-2.5" stroke="#14080e" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="9" r="2.2" fill="#ff3b30"/></svg>
+      </span>
+      <span class="brand-text">OPhone<span>Live</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#sumber">Sumber</a>
+      <a href="#subtitle">Subtitle</a>
+      <a href="#unduh">Unduh</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <a href="#fitur">Fitur</a>
+    <a href="#sumber">Sumber</a>
+    <a href="#subtitle">Subtitle</a>
+    <a href="#unduh">Unduh</a>
+    <a href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="scrim" id="scrim" hidden></div>
+</header>
+
+<main id="utama">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Aplikasi Android · gratis · tanpa akun</p>
+        <h1>Studio siaran<br>di dalam <em>HP</em>.</h1>
+        <p class="lead">OPhoneLive mengubah ponsel jadi encoder lengkap: kamera HP, capture card USB, atau kamera lewat Wi-Fi — lengkap dengan overlay grafis dan subtitle otomatis yang langsung terbakar ke siaran.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#unduh">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Unduh APK
+          </a>
+          <a class="btn btn-line" href="#fitur">Lihat fiturnya</a>
+        </div>
+        <ul class="chips" aria-label="Protokol yang didukung">
+          <li>RTMP</li><li>RTMPS</li><li>SRT</li><li>RTSP</li><li>NDI</li><li>HTTP-FLV</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="pv">
+              <img src="assets/img/podcast.jpg" alt="Pria berbicara di depan mikrofon siaran, ditampilkan sebagai pratinjau kamera" width="512" height="512">
+              <div class="pv-top">
+                <span class="badge-live"><i></i>LIVE</span>
+                <span class="badge-dim">1080p · 30fps</span>
+              </div>
+              <div class="pv-overlay">
+                <span class="tag-name">Siaran Malam</span>
+                <span class="tag-sub">Episode 12 · Ngobrol santai</span>
+              </div>
+              <div class="pv-caption"><span>selamat malam semuanya</span></div>
+            </div>
+            <div class="ctl">
+              <div class="ctl-row">
+                <span class="val"><b>02:14:08</b><small>durasi</small></span>
+                <span class="val"><b>3,4 Mbps</b><small>bitrate</small></span>
+                <span class="val"><b>−48 dB</b><small>mic</small></span>
+              </div>
+              <div class="ctl-btns">
+                <span class="cbtn">Mic</span>
+                <span class="cbtn">Overlay</span>
+                <span class="cbtn cbtn-rec">Rekam</span>
+                <span class="cbtn cbtn-stop">Akhiri</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <img class="mascot" src="assets/img/mascot.png" alt="Maskot OPhoneLive, gumpalan hijau berbulu dengan dua mata besar" width="512" height="512">
+      </div>
+    </div>
+  </section>
+
+  <!-- ANGKA -->
+  <section class="strip" aria-label="Ringkasan">
+    <div class="wrap strip-in">
+      <div class="stat"><b>4</b><span>sumber video</span></div>
+      <div class="stat"><b>6</b><span>protokol keluar</span></div>
+      <div class="stat"><b>2</b><span>mesin subtitle</span></div>
+      <div class="stat"><b>0</b><span>akun & langganan</span></div>
+    </div>
+  </section>
+
+  <!-- FITUR -->
+  <section class="sec" id="fitur">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">Fitur</p>
+        <h2>Semua yang dibutuhkan<br>untuk <em>satu</em> siaran rapi.</h2>
+        <p class="sec-lead">Dari mengambil gambar sampai mengirimkannya ke server, semuanya diatur dari satu layar studio.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm13 4 6-3.5v9L16 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <h3>Kamera HP jadi kamera siaran</h3>
+          <p>Pilih lensa, atur fokus, exposure, dan white balance manual. Pratinjau langsung tampil di layar sebelum siaran dimulai.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h3>Kirim ke mana saja</h3>
+          <p>Satu sesi bisa diarahkan ke RTMP, RTMPS, SRT, RTSP, HTTP-FLV, sampai NDI. URL dan kunci stream disimpan terenkripsi di perangkat.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2 3 6.5 12 11l9-4.5L12 2Zm-9 9 9 4.5 9-4.5M3 15.5 12 20l9-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <h3>Overlay &amp; scene</h3>
+          <p>Susun layer teks, logo, lower-third, dan jam. Simpan sebagai scene, lalu pindah-pindah tanpa memutus siaran.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 14h5M7 10.5h10M15 14h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h3>Rekam lokal sambil live</h3>
+          <p>Siaran tetap jalan sementara video disimpan ke MP4 di HP. Berguna untuk arsip atau potongan klip setelah selesai.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h3>Adaptif &amp; tahan putus</h3>
+          <p>Bitrate menyesuaikan kondisi jaringan, koneksi otomatis tersambung ulang, dan suhu HP dijaga lewat throttle panas.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4Zm-7 9a7 7 0 0 0 14 0M12 19v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h3>Audio bersih</h3>
+          <p>Mic HP, mic USB, atau audio dari jaringan dicampur jadi satu. Ada gain, mute, VU meter, dan peredam bising RNNoise.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMBER -->
+  <section class="sec sec-alt" id="sumber">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">Sumber video</p>
+        <h2>Empat cara memasukkan<br>gambar ke siaran.</h2>
+      </header>
+      <div class="src-grid">
+        <article class="src">
+          <p class="src-no">01</p>
+          <h3>Kamera HP</h3>
+          <p>Langsung dari lensa ponsel. Cukup satu HP untuk mulai siaran di mana pun.</p>
+          <p class="src-tag">Kamera belakang &amp; depan</p>
+        </article>
+        <article class="src">
+          <p class="src-no">02</p>
+          <h3>Capture card USB</h3>
+          <p>Sambungkan kamera mirrorless, camcorder, atau mixer lewat HDMI ke USB UVC.</p>
+          <p class="src-tag">UVC · plug and play</p>
+        </article>
+        <article class="src">
+          <p class="src-no">03</p>
+          <h3>Kamera Wi-Fi</h3>
+          <p>HP kedua, kamera IP, atau encoder lain di jaringan yang sama — masuk sebagai sumber.</p>
+          <p class="src-tag">RTSP · SRT · RTMP · HTTP-FLV</p>
+        </article>
+        <article class="src">
+          <p class="src-no">04</p>
+          <h3>NDI</h3>
+          <p>Komputer yang menjalankan OBS atau vMix mengirim gambar lewat jaringan lokal.</p>
+          <p class="src-tag">NDI® via Devolay</p>
+        </article>
+      </div>
+      <p class="note">Sumber bisa diganti saat siaran berjalan, tanpa harus mengakhiri sesi.</p>
+    </div>
+  </section>
+
+  <!-- SUBTITLE -->
+  <section class="sec" id="subtitle">
+    <div class="wrap split">
+      <div class="split-copy">
+        <p class="kicker">Subtitle live</p>
+        <h2>Kata-kata ikut<br>terkirim, bukan <em>tertinggal</em>.</h2>
+        <p>Suara diubah jadi teks seketika, lalu digambar ke video frame demi frame. Penonton membaca apa yang sedang diucapkan — tanpa perlu aplikasi tambahan di sisi mereka.</p>
+        <ul class="ticks">
+          <li>Dua mesin: pengenalan suara Android dan Vosk yang jalan offline</li>
+          <li>Gaya kinetik, potong per kata, ukuran dan warna bisa diatur</li>
+          <li>Transkrip tersimpan dan bisa diekspor setelah siaran</li>
+        </ul>
+      </div>
+      <figure class="sub-demo" aria-label="Contoh subtitle di atas video">
+        <img src="assets/img/singer.jpg" alt="Penyanyi memakai headphone di depan mikrofon" width="512" height="512">
+        <figcaption class="sub-cap">
+          <span class="word">lagu</span><span class="word">ini</span><span class="word on">buat</span><span class="word on">kamu</span><span class="word">yang</span><span class="word">setia</span>
+        </figcaption>
+        <span class="sub-live"><i></i>live caption</span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section class="sec sec-alt" id="cara">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">Alur</p>
+        <h2>Tiga langkah, satu layar.</h2>
+      </header>
+      <ol class="steps">
+        <li>
+          <span class="step-no">1</span>
+          <h3>Pilih sumber</h3>
+          <p>Kamera HP, capture card USB, kamera Wi-Fi, atau NDI. Pratinjau langsung muncul.</p>
+        </li>
+        <li>
+          <span class="step-no">2</span>
+          <h3>Susun tampilan</h3>
+          <p>Tambahkan overlay, scene, dan subtitle. Semua terlihat di pratinjau persis seperti yang terkirim.</p>
+        </li>
+        <li>
+          <span class="step-no">3</span>
+          <h3>Tekan siaran</h3>
+          <p>Masukkan URL tujuan atau pindai QR, lalu mulai. Statistik bitrate, FPS, dan suhu tampil selama siaran.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- UNDUH -->
+  <section class="sec" id="unduh">
+    <div class="wrap dl">
+      <div class="dl-copy">
+        <p class="kicker">Unduh</p>
+        <h2>Pasang, izinkan kamera,<br>langsung <em>siaran</em>.</h2>
+        <p>APK dibangun otomatis oleh GitHub Actions setiap kali kode berubah. Varian <b>debug</b> bisa dipasang berdampingan dengan versi rilis; varian <b>release</b> lebih kecil tapi perlu ditandatangani dengan kunci sendiri.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhoneLive-0.1.0-debug-70.apk">Unduh APK debug (build 70)</a>
+          <a class="btn btn-line" href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener">Lihat kode di GitHub</a>
+        </div>
+        <p class="mini">70,5 MB · 27 Desember 2026 · build debug bertanda tangan debug key, untuk uji coba. Build lebih baru ada di halaman <a href="https://github.com/edulazycreator-beep/YukLive/releases" target="_blank" rel="noopener">Releases</a>.</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Android</dt><dd>8.0 Oreo ke atas (minSdk 26)</dd></div>
+        <div><dt>Arsitektur</dt><dd>arm64-v8a &amp; armeabi-v7a</dd></div>
+        <div><dt>Ukuran</dt><dd>±65 MB (debug)</dd></div>
+        <div><dt>Paket</dt><dd>com.yuklive.app</dd></div>
+        <div><dt>Lisensi</dt><dd>Gratis, sumber terbuka di GitHub</dd></div>
+        <div><dt>Izin utama</dt><dd>Kamera, mikrofon, internet</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec-alt" id="tanya">
+    <div class="wrap narrow">
+      <header class="sec-head">
+        <p class="kicker">Pertanyaan</p>
+        <h2>Yang sering ditanya.</h2>
+      </header>
+      <details>
+        <summary>Apakah butuh akun atau langganan?</summary>
+        <p>Tidak. OPhoneLive jalan di perangkat, tanpa akun, tanpa server perantara. Kamu hanya butuh URL dan kunci stream dari platform tujuan.</p>
+      </details>
+      <details>
+        <summary>Bisa siaran ke TikTok atau Instagram?</summary>
+        <p>Bisa, selama kamu punya server URL dan stream key-nya. TikTok dan Instagram memberi URL baru tiap sesi — salin dari Live Producer atau Live Studio sebelum mulai.</p>
+      </details>
+      <details>
+        <summary>Kenapa namanya OPhoneLive, tapi paketnya com.yuklive.app?</summary>
+        <p>Aplikasi ini sebelumnya bernama YukLive. Nama paket dipertahankan supaya data dan pembaruan pengguna lama tidak terputus.</p>
+      </details>
+      <details>
+        <summary>Subtitle jalan di HP lama?</summary>
+        <p>Mesin subtitle Android butuh Android 13 ke atas untuk mendengar audio stream. Di versi lebih lama, pakai Vosk yang berjalan offline di perangkat.</p>
+      </details>
+      <details>
+        <summary>Ada asisten AI?</summary>
+        <p>Ada, dan memakai API key milikmu sendiri (DeepSeek, ChatGPT, Claude, atau server berformat OpenAI). Tidak ada API key yang ditanam di aplikasi.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-text">OPhone<span>Live</span></span>
+      <p>Studio siaran di dalam HP. Dibuat oleh Munawar Tamimi.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Tautan footer">
+      <a href="#fitur">Fitur</a>
+      <a href="#sumber">Sumber</a>
+      <a href="#subtitle">Subtitle</a>
+      <a href="#unduh">Unduh</a>
+      <a href="https://github.com/edulazycreator-beep/YukLive" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <p class="foot-note wrap">NDI® adalah merek dagang terdaftar milik Vizrt NDI AB. OPhoneLive tidak berafiliasi dengan TikTok, Instagram, atau platform lain yang disebut.</p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
