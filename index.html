@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPhoneLive — Live streaming dari HP, capture card, atau Wi-Fi</title>
 <link rel="canonical" href="https://ophonelive.web.id/">
-<meta name="description" content="OPhoneLive adalah aplikasi Android untuk live streaming dari kamera HP, capture card USB, atau input Wi-Fi lengkap dengan overlay grafis dan subtitle otomatis yang terbakar ke stream. RTMP, RTMPS, SRT, RTSP.">
+<meta name="description" content="OPhoneLive adalah aplikasi Android untuk live streaming dari kamera HP, capture card USB, atau input Wi-Fi lengkap dengan overlay grafis dan subtitle otomatis yang langsung menempel di siaran. Kirim ke RTMP, RTMPS, SRT, atau RTSP.">
 <meta name="theme-color" content="#14080e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OPhoneLive — Mulai siaran di mana pun dan kapan pun, gratis">
@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<noscript><style>.qr-veil,.burger{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#utama">Lewati ke konten</a>
@@ -39,9 +40,9 @@
       <a href="#sumber">Sumber</a>
       <a href="#subtitle">Subtitle</a>
       <a href="#layar">Layar</a>
-      <a href="#unduh">Unduh</a>
       <a href="#donasi">Donasi</a>
     </nav>
+    <a class="btn btn-primary nav-dl" href="#unduh">Unduh</a>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer">
       <span></span><span></span><span></span>
     </button>
@@ -52,6 +53,7 @@
     <a href="#subtitle">Subtitle</a>
     <a href="#layar">Layar</a>
     <a href="#unduh">Unduh</a>
+    <a href="#pasang">Cara pasang</a>
     <a href="#donasi">Donasi</a>
   </div>
   <div class="scrim" id="scrim" hidden></div>
@@ -74,14 +76,17 @@
           </a>
           <a class="btn btn-line" href="#fitur">Lihat fiturnya</a>
         </div>
-        <ul class="chips" aria-label="Protokol yang didukung">
-          <li>RTMP</li><li>RTMPS</li><li>SRT</li><li>RTSP</li><li>NDI</li><li>HTTP-FLV</li>
+        <ul class="chips" aria-label="Protokol tujuan siaran">
+          <li>RTMP</li><li>RTMPS</li><li>SRT</li><li>RTSP</li>
         </ul>
       </div>
 
       <div class="hero-stage">
-        <figure class="device hero-device">
-          <img src="assets/img/shots/studio.webp" alt="Layar Studio OPhoneLive: pratinjau menampilkan color bar (delapan garis warna uji), tab Scene, Overlay, Audio, dan Kontrol, daftar scene, tombol REKAM dan GO LIVE." width="620" height="1371" fetchpriority="high">
+        <figure class="hero-shot">
+          <div class="device hero-device">
+            <img src="assets/img/shots/studio-landscape.webp" alt="Layar Studio OPhoneLive: pratinjau color bar di kiri, tab Scene, Overlay, Audio, dan Kontrol di kanan, tombol REKAM dan GO LIVE di bawah." width="1200" height="543" fetchpriority="high">
+          </div>
+          <figcaption>Layar Studio di HP Android. Gambar kameranya diganti color bar.</figcaption>
         </figure>
       </div>
     </div>
@@ -90,10 +95,10 @@
   <!-- ANGKA -->
   <section class="strip" aria-label="Ringkasan">
     <div class="wrap strip-in">
-      <div class="stat"><b>4</b><span>sumber video</span></div>
-      <div class="stat"><b>6</b><span>jalur streaming</span></div>
+      <div class="stat"><b>4</b><span>sumber kamera</span></div>
+      <div class="stat"><b>4</b><span>protokol siaran</span></div>
       <div class="stat"><b>2</b><span>mesin subtitle</span></div>
-      <div class="stat"><b>0</b><span>akun & langganan</span></div>
+      <div class="stat"><b>0</b><span>akun &amp; langganan</span></div>
     </div>
   </section>
 
@@ -114,12 +119,22 @@
         <article class="card">
           <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
           <h3>Kirim ke mana saja</h3>
-          <p>Satu sesi bisa diarahkan ke RTMP, RTMPS, SRT, RTSP, HTTP-FLV, sampai NDI. URL dan kunci stream disimpan terenkripsi di perangkat.</p>
+          <p>YouTube, Facebook, TikTok, Twitch, Instagram, atau server sendiri lewat RTMP, RTMPS, SRT, dan RTSP. URL dan kunci stream disimpan terenkripsi di perangkat.</p>
         </article>
         <article class="card">
           <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2 3 6.5 12 11l9-4.5L12 2Zm-9 9 9 4.5 9-4.5M3 15.5 12 20l9-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
           <h3>Overlay &amp; scene</h3>
           <p>Susun layer teks, logo, lower-third, dan jam. Simpan sebagai scene, lalu pindah-pindah tanpa memutus siaran.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Multiview &amp; Studio Mode</h3>
+          <p>Pantau semua scene dalam satu layar. Siapkan scene berikutnya di Preview, lalu tayangkan saat sudah pas.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 3h7a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 12 21H5a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 5 3ZM7.500 18h2M17 9a4.500 4.500 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>HP lain jadi kamera</h3>
+          <p>Pasang OPhoneLive di HP kedua dan jadikan kamera tambahan lewat Wi-Fi yang sama. Gambarnya masuk ke Studio, tanpa kabel.</p>
         </article>
         <article class="card">
           <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 14h5M7 10.5h10M15 14h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -144,7 +159,7 @@
   <section class="sec sec-alt" id="sumber">
     <div class="wrap">
       <header class="sec-head">
-        <h2>Empat cara untuk memasukkan gambar ke dalam siaran.</h2>
+        <h2>Empat cara memasukkan kamera ke dalam siaran.</h2>
       </header>
       <div class="src-grid">
         <article class="src">
@@ -156,13 +171,13 @@
         <article class="src">
           <p class="src-no">02</p>
           <h3>Capture card USB</h3>
-          <p>Sambungkan kamera mirrorless, camcorder, atau mixer lewat HDMI ke USB UVC.</p>
+          <p>Sambungkan kamera mirrorless, camcorder, atau mixer video lewat HDMI ke USB UVC.</p>
           <p class="src-tag">UVC · plug and play</p>
         </article>
         <article class="src">
           <p class="src-no">03</p>
           <h3>Kamera Wi-Fi</h3>
-          <p>HP kedua, kamera IP, atau encoder lain di jaringan yang sama — masuk sebagai sumber.</p>
+          <p>HP kedua, kamera IP, atau encoder lain di jaringan yang sama bisa masuk sebagai sumber.</p>
           <p class="src-tag">RTSP · SRT · RTMP · HTTP-FLV</p>
         </article>
         <article class="src">
@@ -172,7 +187,7 @@
           <p class="src-tag">NDI® via Devolay</p>
         </article>
       </div>
-      <p class="note">Sumber bisa diganti saat siaran berjalan, tanpa harus mengakhiri sesi.</p>
+      <p class="note">Layar HP, gambar, file video, dan halaman web juga bisa dipakai sebagai sumber. Semuanya bisa diganti saat siaran berjalan.</p>
     </div>
   </section>
 
@@ -181,9 +196,9 @@
     <div class="wrap split">
       <div class="split-copy">
         <h2>Ubah suara jadi teks secara langsung dengan fitur <em>Text Subtitle</em>.</h2>
-        <p>Suara diubah menjadi teks saat itu juga, kemudian ditampilkan ke video dalam frame demi frame. Penonton membaca apa yang sedang diucapkan.</p>
+        <p>Suara diubah menjadi teks saat itu juga, kemudian ditempel langsung ke gambar siaran. Penonton membaca apa yang sedang diucapkan.</p>
         <ul class="ticks">
-          <li>Menggunakan dua mesin suara, Android dan Vosk yang jalan secara offline</li>
+          <li>Dua mesin suara: Android untuk Bahasa Indonesia dan Inggris, Vosk untuk Bahasa Inggris secara offline</li>
           <li>Teks dipotong per kata, ukuran dan warna bisa kamu atur di setting</li>
           <li>Transkrip tersimpan dan bisa diekspor setelah siaran</li>
         </ul>
@@ -214,7 +229,7 @@
         <li>
           <span class="step-no">3</span>
           <h3>Tekan siaran</h3>
-          <p>Masukkan URL tujuan atau pindai QR, lalu mulai. Statistik bitrate, FPS, dan suhu tampil selama siaran.</p>
+          <p>Pilih platform, tempel URL dan kunci stream, lalu mulai. Statistik bitrate, FPS, dan suhu tampil selama siaran.</p>
         </li>
       </ol>
     </div>
@@ -225,26 +240,20 @@
     <div class="wrap">
       <header class="sec-head">
         <h2>Tampilan asli <em>aplikasinya</em>.</h2>
-        <p class="sec-lead">Semua gambar di halaman ini diambil langsung dari OPhoneLive 0.1.0 di HP Android &mdash; bukan mockup.</p>
+        <p class="sec-lead">Tangkapan layar OPhoneLive 0.1.0 dari HP Android.</p>
       </header>
       <div class="layar-grid">
-        <figure class="shot-wide">
-          <a href="assets/img/shots/studio-landscape.webp" target="_blank" rel="noopener">
-            <img src="assets/img/shots/studio-landscape.webp" alt="Layar Studio OPhoneLive dalam orientasi lanskap: pratinjau color bar 30 fps di kiri, tab Scene, Overlay, Audio, dan Kontrol di kanan, tombol REKAM dan GO LIVE di bawah." width="1200" height="543" loading="lazy" decoding="async">
-          </a>
-          <figcaption><b>Studio (lanskap)</b> &mdash; pratinjau di kiri, panel scene di kanan, tombol REKAM dan GO LIVE di bawah.</figcaption>
-        </figure>
         <figure class="shot">
           <a href="assets/img/shots/beranda.webp" target="_blank" rel="noopener">
             <img src="assets/img/shots/beranda.webp" alt="Halaman Beranda OPhoneLive: kartu kesiapan berisi tujuan, internet, kamera, dan baterai, daftar tujuan stream, scene terakhir, serta pintasan alat." width="484" height="1568" loading="lazy" decoding="async">
           </a>
-          <figcaption><b>Beranda</b> &mdash; status kesiapan siaran dan pintasan cepat ke Studio.</figcaption>
+          <figcaption><b>Beranda</b>Cek kesiapan sebelum siaran: tujuan, internet, kamera, dan baterai. Dari sini kamu masuk ke Studio atau menjadikan HP ini kamera untuk HP lain.</figcaption>
         </figure>
         <figure class="shot">
           <a href="assets/img/shots/pengaturan.webp" target="_blank" rel="noopener">
             <img src="assets/img/shots/pengaturan.webp" alt="Halaman Pengaturan OPhoneLive: pilihan mutu gambar hemat, seimbang, tajam, resolusi, orientasi, frame rate, codec, interval keyframe, dan bitrate video." width="620" height="1371" loading="lazy" decoding="async">
           </a>
-          <figcaption><b>Pengaturan</b> &mdash; mutu gambar, resolusi, orientasi, frame rate, codec, dan bitrate video.</figcaption>
+          <figcaption><b>Pengaturan</b>Pilih mutu Hemat, Seimbang, atau Tajam, atau atur sendiri resolusi, frame rate, codec, dan bitrate. Kebutuhan upload langsung dihitung.</figcaption>
         </figure>
       </div>
     </div>
@@ -255,7 +264,7 @@
     <div class="wrap dl">
       <div class="dl-copy">
         <h2>Pasang, izinkan kamera, langsung <em>siaran</em>.</h2>
-        <p>APK di bawah ini adalah build <b>uji coba</b> yang bisa dipasang sekarang. Versi stabil sedang disiapkan untuk Google Play, jadi pembaruan nanti cukup lewat Play Store.</p>
+        <p>APK di bawah ini adalah build <b>uji coba</b> yang bisa dipasang sekarang. Versi stabil sedang disiapkan untuk Google Play dan nanti terpasang sebagai aplikasi terpisah.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhoneLive-0.1.0-debug-70.apk">Unduh APK</a>
           <span class="btn btn-soon" aria-disabled="true">Unduh APK di Play Store (coming soon)</span>
@@ -271,8 +280,28 @@
     </div>
   </section>
 
+  <!-- CARA PASANG -->
+  <section class="sec" id="pasang">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2>Cara memasang APK.</h2>
+        <p class="sec-lead">Aplikasi dari luar Play Store perlu satu izin tambahan. Nama menunya bisa sedikit berbeda di tiap merek HP.</p>
+      </header>
+      <ol class="pasang">
+        <li><h3>Unduh APK</h3><p>Tekan <b>Unduh APK</b>. Kalau peramban memberi peringatan soal jenis file, pilih <b>Tetap unduh</b>.</p></li>
+        <li><h3>Izinkan pemasangan</h3><p>Buka filenya. Saat diminta, tekan <b>Setelan</b>, lalu nyalakan <b>Izinkan dari sumber ini</b> untuk peramban atau aplikasi file yang kamu pakai.</p></li>
+        <li><h3>Pasang</h3><p>Kembali dan tekan <b>Instal</b>. Play Protect bisa memberi peringatan karena aplikasinya belum ada di Play Store. Lanjutkan hanya kalau filenya kamu unduh dari halaman ini.</p></li>
+        <li><h3>Tutup lagi izinnya</h3><p>Setelah terpasang, matikan kembali <b>Izinkan dari sumber ini</b>. Lalu buka OPhoneLive dan izinkan kamera serta mikrofon.</p></li>
+      </ol>
+      <details class="cek">
+        <summary>Periksa keaslian file (SHA-256)</summary>
+        <p>Untuk build 70, hasilnya harus sama persis dengan ini:<br><code>adf456cfdce37785dd450c8ae2450ff34026bea6759c918cbd37f91821361176</code></p>
+      </details>
+    </div>
+  </section>
+
   <!-- FAQ -->
-  <section class="sec" id="tanya">
+  <section class="sec sec-alt" id="tanya">
     <div class="wrap narrow">
       <header class="sec-head">
         <h2>Yang sering ditanya.</h2>
@@ -287,7 +316,15 @@
       </details>
       <details>
         <summary>Subtitle jalan di HP lama?</summary>
-        <p>Mesin subtitle Android butuh Android 13 ke atas untuk mendengar audio stream. Di versi lebih lama, pakai Vosk yang berjalan offline di perangkat.</p>
+        <p>Jalan, dengan batasan. Di Android 13 ke atas, subtitle mendengar audio siaran. Di Android 12 ke bawah, mesin Android hanya mendengar mic HP. Vosk bisa mendengar audio siaran di semua versi, tetapi model resminya belum ada untuk Bahasa Indonesia.</p>
+      </details>
+      <details>
+        <summary>Bagaimana kalau ada versi baru?</summary>
+        <p>Simpan cadangan lewat menu Pengaturan sebelum memasang versi baru, lalu impor di sana. Scene, overlay, dan pengaturan akan kembali. Kunci stream dan API key tidak ikut demi keamanan, jadi perlu diisi ulang. Kalau build uji coba menolak dipasang di atas versi lama, hapus dulu versi lamanya.</p>
+      </details>
+      <details>
+        <summary>Data saya dikirim ke mana?</summary>
+        <p>Siaran dikirim langsung dari HP ke platform yang kamu pilih. Rinciannya ada di <a href="privasi.html">kebijakan privasi</a>.</p>
       </details>
       <details>
         <summary>Ada asisten AI?</summary>
@@ -297,7 +334,7 @@
   </section>
 
   <!-- DONASI -->
-  <section class="sec sec-alt" id="donasi">
+  <section class="sec" id="donasi">
     <div class="wrap narrow">
       <header class="sec-head">
         <h2>Kalau terbantu, <em>sawer</em> seikhlasnya.</h2>
@@ -351,7 +388,11 @@
       <a href="#subtitle">Subtitle</a>
       <a href="#layar">Layar</a>
       <a href="#unduh">Unduh</a>
+      <a href="#pasang">Cara pasang</a>
       <a href="#donasi">Donasi</a>
+      <a href="privasi.html">Kebijakan privasi</a>
+      <!-- KONTAK: ganti alamatnya, lalu hapus tanda komentar.
+      <a href="mailto:EMAIL_KAMU">EMAIL_KAMU</a> -->
     </nav>
   </div>
   <p class="foot-note wrap">NDI® adalah merek dagang terdaftar milik Vizrt NDI AB. OPhoneLive tidak berafiliasi dengan TikTok, Instagram, atau platform lain yang disebut.</p>

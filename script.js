@@ -66,7 +66,7 @@
 
   /* --- elemen muncul bertahap saat digulir --- */
   /* hero tidak ikut: elemen di layar pertama harus tampil seketika (LCP) */
-  var PILIH = '.stat, .sec-head, .card, .src, .split-copy > *, .sub-shot, .steps li, .dl-copy > *, .spec > div, details, .don, .shot, .shot-wide';
+  var PILIH = '.stat, .sec-head, .card, .src, .split-copy > *, .sub-shot, .steps li, .dl-copy > *, .spec > div, details, .don, .shot, .pasang li';
   var simpul = document.querySelectorAll(PILIH);
   if (simpul.length && !kurangiGerak && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('reveal-on');

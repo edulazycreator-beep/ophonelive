@@ -1,6 +1,6 @@
 # OPhoneLive — situs resmi
 
-Landing page statis untuk **OPhoneLive**, aplikasi Android live streaming (kamera HP, capture card USB, input Wi-Fi → RTMP/RTMPS/SRT/RTSP/HTTP-FLV/NDI, overlay, subtitle otomatis).
+Landing page statis untuk **OPhoneLive**, aplikasi Android live streaming (kamera HP, capture card USB, input Wi-Fi, NDI → RTMP/RTMPS/SRT/RTSP, overlay, subtitle otomatis). **NDI dan HTTP-FLV hanya input, bukan tujuan siaran**.
 
 Situs: https://ophonelive.web.id/
 
@@ -8,10 +8,11 @@ Situs: https://ophonelive.web.id/
 
 | Berkas | Keterangan |
 |---|---|
-| `index.html` | Satu halaman: hero + mockup studio, fitur, sumber video, subtitle, alur 3 langkah, unduh APK, FAQ, **donasi (QRIS + DANA)**, footer |
+| `index.html` | Satu halaman: hero + mockup studio, fitur, sumber video, subtitle, alur 3 langkah, unduh APK, cara pasang (`#pasang`), FAQ, **donasi (QRIS + DANA)**, footer |
+| `privasi.html` | Kebijakan privasi, disusun dari kode aplikasi build 70. Perbarui kalau aplikasi mulai memakai layanan baru |
 | `style.css` | Semua gaya, palet dari `ui/theme/Color.kt` aplikasi (`#14080e`, `#519d48`, `#9bd192`, `#ff3b30`) |
 | `script.js` | Menu HP (drawer + scrim), gulir halus untuk tautan anchor, animasi muncul saat digulir (`[data-reveal]` + IntersectionObserver), sorot kata subtitle, ganti caption mockup, dialog DANA (`<dialog>` + salin nomor) |
-| `assets/img/` | `logo.png` (ikon aplikasi 512²), `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `og.jpg` (1200×630). `shots/` = tangkapan layar asli aplikasi; **`studio.webp` dan `studio-landscape.webp` diedit: gambar kamera di pratinjau diganti color bar 8 warna (EBU 100/0/75/0, sama dengan `ColorBarSource.kt`), kotak jam dipertahankan** (`studio.webp` 620×1371, `studio-landscape.webp` 1200×543, `beranda.webp` 484×1568, `pengaturan.webp`, `subtitle.webp`, dari /uploads 27 Des 2026 — sumber resolusi rendah 155/484/709 px, diperbesar LANCZOS ke 620/1200). `mascot.png` masih ada di folder tapi **tidak dipakai** (dihapus dari hero 27 Des 2026). |
+| `assets/img/` | `logo.png` (ikon aplikasi, dikecilkan ke 108²), `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `og.jpg` (1200×630). `shots/` = tangkapan layar asli aplikasi; **di `studio-landscape.webp` (gambar utama) gambar kameranya diganti color bar 8 warna, dan itu disebutkan di keterangan gambarnya**. `studio.webp` dan `mascot.png` dihapus 28 Des 2026: yang pertama memperlihatkan jam overlay terpotong, yang kedua tidak dipakai. |
 | `assets/fonts/` | Host Grotesk (variable 300–800) + Poppins 400/500/600, subset latin, woff2, lisensi OFL. **Font di-host sendiri** — tidak ada permintaan ke Google Fonts. |
 
 HTML/CSS/JS murni, tanpa build step.
@@ -36,6 +37,14 @@ https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhone
 ```
 
 Di sebelahnya ada tombol nonaktif "Unduh APK di Play Store (coming soon)". Kalau aplikasi sudah tayang di Play Store, ganti `<span class="btn btn-soon">` menjadi `<a class="btn btn-primary" href="URL_PLAY_STORE">`.
+
+Setiap ganti APK, ganti juga: kedua tautan unduhan, tanggal dan ukuran di `#unduh`, serta kode SHA-256 di `#pasang` (`sha256sum namafile.apk`).
+
+APK debug memakai package `com.yuklive.app.debug`, jadi versi Play Store (`com.yuklive.app`) terpasang sebagai aplikasi terpisah. Jangan menulis bahwa pembaruan APK debug lewat Play Store.
+
+## Mengisi kontak
+
+Cari `KONTAK` di `index.html` (footer) dan `privasi.html`, ganti `EMAIL_KAMU`, lalu hapus tanda komentar `<!--` dan `-->`.
 
 ## Menjalankan lokal
 

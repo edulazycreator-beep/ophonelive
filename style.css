@@ -89,6 +89,8 @@ p{margin:0;text-wrap:pretty}
 .drawer a:last-child{border-bottom:0}
 .drawer a:hover,.drawer a:active{color:var(--accent-soft)}
 
+.nav .nav-dl{margin-left:auto;padding:12px 20px;font-size:.95rem;box-shadow:none}
+
 /* ---------- BUTTONS ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;font-family:var(--font-head);font-weight:600;font-size:1rem;line-height:1;padding:16px 26px;border-radius:999px;border:1px solid transparent;transition:transform .18s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
@@ -125,7 +127,10 @@ p{margin:0;text-wrap:pretty}
 .device{margin:0;padding:10px;border-radius:40px;background:linear-gradient(160deg,#3a2a32,#1a0e14 60%);box-shadow:0 0 0 1.5px var(--border-strong),0 40px 80px -30px rgba(0,0,0,.9);z-index:2}
 .device img{display:block;width:100%;height:auto;border-radius:30px}
 .hero-stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 0 4px}
-.hero-device{width:min(74vw,286px)}
+.hero-shot{margin:0;width:100%}
+.hero-device{padding:8px;border-radius:26px}
+.hero-device img{border-radius:19px}
+.hero-shot figcaption{margin-top:14px;font-size:.84rem;color:var(--text-3);text-align:center}
 .sub-shot{width:min(74vw,268px);margin:0 auto}
 
 
@@ -149,7 +154,7 @@ section[id]{scroll-margin-top:84px}
 /* ---------- CARDS ---------- */
 /* daftar fitur: baris spesifikasi bergaris, bukan kartu */
 .cards{display:grid;gap:0 34px}
-.card{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:22px 0;border-top:1px solid var(--border);transition:border-color .25s}
+.card{display:grid;align-content:start;grid-template-columns:24px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:22px 0;border-top:1px solid var(--border);transition:border-color .25s}
 .card:hover{border-color:var(--accent)}
 .ic{grid-area:1/1;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--accent-soft)}
 .card h3{grid-area:1/2;align-self:center;font-size:1.1rem;margin:0}
@@ -173,20 +178,16 @@ section[id]{scroll-margin-top:84px}
 .ticks li::after{content:'';position:absolute;left:5px;top:.62em;width:8px;height:4px;border-left:2px solid var(--accent-soft);border-bottom:2px solid var(--accent-soft);transform:rotate(-45deg)}
 /* ---------- TANGKAPAN LAYAR ---------- */
 .layar-grid{display:grid;gap:34px}
-.shot,.shot-wide{margin:0;display:flex;flex-direction:column;gap:12px;width:100%}
+.shot{margin:0;display:flex;flex-direction:column;gap:12px;width:100%}
 .shot{max-width:290px;justify-self:center}
 .shot figcaption{text-align:left}
-.shot-wide{grid-column:1/-1}
-.shot a,.shot-wide a{display:block;border-radius:var(--r-md);-webkit-tap-highlight-color:transparent}
-.shot-wide a{border-radius:var(--r-lg)}
-.shot img,.shot-wide img{display:block;height:auto;border-radius:var(--r-md);border:1px solid var(--border-strong);box-shadow:0 26px 60px -40px #000;transition:border-color .2s}
+.shot a{display:block;border-radius:var(--r-md);-webkit-tap-highlight-color:transparent}
+.shot img{display:block;height:auto;border-radius:var(--r-md);border:1px solid var(--border-strong);box-shadow:0 26px 60px -40px #000;transition:border-color .2s}
 .shot img{width:100%}
-.shot-wide img{width:100%}
-.shot-wide img{border-radius:var(--r-lg)}
-.shot a:hover img,.shot-wide a:hover img,.shot a:focus-visible img,.shot-wide a:focus-visible img{border-color:var(--accent)}
-.shot figcaption,.shot-wide figcaption{font-size:.84rem;line-height:1.5;color:var(--text-3)}
+.shot a:hover img,.shot a:focus-visible img{border-color:var(--accent)}
+.shot figcaption{font-size:.92rem;line-height:1.6;color:var(--text-2)}
 .shot figcaption{width:100%}
-.shot figcaption b,.shot-wide figcaption b{font-family:var(--font-head);font-weight:600;color:var(--text)}
+.shot figcaption b{display:block;margin-bottom:4px;font-size:1rem;font-family:var(--font-head);font-weight:600;color:var(--text)}
 
 /* ---------- STEPS ---------- */
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
@@ -205,6 +206,26 @@ section[id]{scroll-margin-top:84px}
 .spec dd{margin:0;font-size:.9rem;text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
 .mini a,details p a{color:var(--accent-soft);text-decoration:underline;text-underline-offset:3px}
 .mini{margin-top:16px !important;font-size:.82rem;color:var(--text-3)}
+
+/* ---------- CARA PASANG ---------- */
+.pasang{list-style:none;counter-reset:p;margin:0 0 32px;padding:0;display:grid;gap:26px 32px}
+.pasang li{counter-increment:p;border-top:1px solid var(--border-strong);padding-top:18px}
+.pasang h3{font-size:1.1rem;margin-bottom:8px}
+.pasang h3::before{content:counter(p) '. ';color:var(--accent-soft)}
+.pasang p{color:var(--text-2);font-size:.94rem}
+.pasang b{color:var(--text);font-weight:600}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;color:var(--text);overflow-wrap:anywhere}
+
+/* ---------- HALAMAN TEKS (privasi) ---------- */
+.doc{padding:48px 0 88px}
+.doc h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:700}
+.doc h2{font-size:1.4rem;margin:44px 0 12px}
+.doc p,.doc li{color:var(--text-2);max-width:68ch}
+.doc p+p{margin-top:12px}
+.doc ul{margin:0;padding-left:20px;display:grid;gap:10px}
+.doc b{color:var(--text);font-weight:600}
+.doc .mini{margin-top:12px !important}
+.doc-back{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-soft);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- FAQ ---------- */
 details{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);margin-bottom:10px;overflow:hidden}
@@ -281,6 +302,7 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 }
 
 @media (min-width:620px){
+  .pasang{grid-template-columns:repeat(2,minmax(0,1fr))}
   .don-grid{grid-template-columns:1fr 1fr}
   .strip-in{grid-template-columns:repeat(4,1fr)}
   .stat{border-bottom:0;border-right:1px solid var(--border)}
@@ -297,11 +319,11 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   .drawer{display:none !important}
   .hero{padding:84px 0 96px}
   .hero-in{flex-direction:row;align-items:center;gap:40px}
-  .hero-copy{flex:1.05}
+  .hero-copy{flex:1}
+  .nav .nav-dl{margin-left:0}
   .hero h1{font-size:clamp(3.4rem,4.6vw,4.2rem);margin:26px 0 24px}
   .lead{font-size:1.08rem}
-  .hero-stage{flex:1;flex-direction:row;align-items:center;justify-content:center;padding:0}
-  .hero-device{width:min(28vw,300px)}
+  .hero-stage{flex:1.12;flex-direction:row;align-items:center;justify-content:center;padding:0}
   .sec{padding:104px 0}
   .sec-head{margin-bottom:56px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
@@ -310,8 +332,12 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   .split-copy{flex:1}
   .sub-shot{flex:0 0 auto;width:min(26vw,286px);margin:0}
   .layar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;align-items:start}
-  .shot{max-width:none}
-  .shot img{width:auto;height:540px;max-width:100%}
+  .shot{max-width:none;flex-direction:row;align-items:center;gap:24px}
+  .shot a{flex:none}
+  .shot img{width:auto;height:540px}
+  .shot figcaption{flex:1}
+  .shot figcaption b{font-size:1.2rem}
+  .pasang{grid-template-columns:repeat(4,minmax(0,1fr))}
   .dl{flex-direction:row;align-items:center;gap:64px}
   .dl-copy{flex:1.15}
   .spec{flex:1;border-top:0}
