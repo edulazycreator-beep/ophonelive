@@ -27,6 +27,12 @@ Cukup **satu record** — GitHub Pages otomatis 301 `www` → apex dan sertifika
 
 Setelah ditambah: `bash domain/pasang-www.sh --tunggu` (menunggu record, lalu memeriksa `https://www.ophonelive.web.id/` → 301 ke `https://ophonelive.web.id/`). Tidak perlu apa pun di GitHub.
 
+**Catatan sertifikat:** kalau CNAME `www` baru ditambah *setelah* sertifikat apex terbit, sertifikat lama hanya memuat `ophonelive.web.id`, jadi `https://www…` sempat gagal (SSL). GitHub menerbitkan sertifikat baru berisi apex + www dalam ±1 jam. Pantau dengan `bash domain/pantau-sertifikat-www.sh 90`.
+
+- `http://www.ophonelive.web.id/` **sudah** 301 ke `https://ophonelive.web.id/` walau sertifikat www belum ada.
+- Hapus lalu tambah ulang custom domain lewat API **tidak** memaksa sertifikat baru (PUT `cname` mengembalikan sertifikat lama). Dan PUT dengan `https_enforced:true` saat sertifikat belum terdaftar gagal 404 "The certificate does not exist yet" — set `https_enforced` belakangan.
+- Jangan hapus CNAME `www` saat menunggu; GitHub butuh record itu tetap ada ketika memeriksa domain untuk penerbitan sertifikat.
+
 ## Langkah aktifkan
 
 1. Tambahkan record di atas (TTL bebas, 300–3600 dtk).
