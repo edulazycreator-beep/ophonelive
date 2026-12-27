@@ -101,6 +101,15 @@
       qrBox.classList.add('is-on');
       try { qrBox.focus({ preventScroll: true }); } catch (err) { qrBox.focus(); }
     });
+    /* jaring pengaman: begitu sapuan selesai, penutup dibuang total dari tampilan */
+    var qrVeil = qrBox.querySelector('.qr-veil');
+    var qrSweep = qrBox.querySelector('.qr-sweep');
+    if (qrVeil) {
+      qrVeil.addEventListener('animationend', function () {
+        qrVeil.hidden = true;
+        if (qrSweep) qrSweep.hidden = true;
+      });
+    }
   }
 
   /* --- dialog donasi --- */
