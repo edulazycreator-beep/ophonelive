@@ -19,9 +19,8 @@
 <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -60,14 +59,14 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span> Aplikasi Android · gratis · tanpa akun</p>
         <h1>Mulai siaran<br>di mana pun dan kapan pun, <em>Gratis!</em></h1>
         <p class="lead">OPhoneLive mengubah ponsel jadi studio live mini profesional. Kamu bisa menambahkan kamera HP, capture card USB, atau kamera lewat Wi-Fi, lengkap dengan overlay grafis dan subtitle otomatis yang langsung muncul ke dalam siaran.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#unduh">
+          <a class="btn btn-primary" href="https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhoneLive-0.1.0-debug-70.apk" download>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Unduh APK
           </a>
@@ -108,7 +107,6 @@
             </div>
           </div>
         </div>
-        <img class="mascot" src="assets/img/mascot.png" alt="Maskot OPhoneLive, gumpalan hijau berbulu dengan dua mata besar" width="512" height="512">
       </div>
     </div>
   </section>
@@ -127,8 +125,7 @@
   <section class="sec" id="fitur">
     <div class="wrap">
       <header class="sec-head">
-        <p class="kicker">Fitur</p>
-        <h2>Fitur yang kamu butuhkan<br>untuk menghasilkan <em>satu</em> siaran rapi.</h2>
+        <h2>Fitur yang kamu butuhkan untuk menghasilkan <em>satu</em> siaran rapi.</h2>
         <p class="sec-lead">Dari mengambil gambar sampai mengirimkannya ke server, semuanya diatur dari satu layar studio.</p>
       </header>
 
@@ -171,8 +168,7 @@
   <section class="sec sec-alt" id="sumber">
     <div class="wrap">
       <header class="sec-head">
-        <p class="kicker">Sumber video</p>
-        <h2>Empat cara untuk memasukkan<br>gambar ke dalam siaran.</h2>
+        <h2>Empat cara untuk memasukkan gambar ke dalam siaran.</h2>
       </header>
       <div class="src-grid">
         <article class="src">
@@ -208,7 +204,6 @@
   <section class="sec" id="subtitle">
     <div class="wrap split">
       <div class="split-copy">
-        <p class="kicker">Subtitle live</p>
         <h2>Ubah suara jadi teks secara langsung dengan fitur <em>Text Subtitle</em>.</h2>
         <p>Suara diubah menjadi teks saat itu juga, kemudian ditampilkan ke video dalam frame demi frame. Penonton membaca apa yang sedang diucapkan.</p>
         <ul class="ticks">
@@ -231,7 +226,6 @@
   <section class="sec sec-alt" id="cara">
     <div class="wrap">
       <header class="sec-head">
-        <p class="kicker">Mulai</p>
         <h2>Mulai siaran <em>sekarang juga!</em></h2>
       </header>
       <ol class="steps">
@@ -258,8 +252,7 @@
   <section class="sec" id="harga">
     <div class="wrap">
       <header class="sec-head">
-        <p class="kicker">Harga</p>
-        <h2>Aplikasi bisa didapatkan<br>secara <em>Gratis</em>!</h2>
+        <h2>Aplikasi bisa didapatkan secara <em>Gratis</em>!</h2>
         <p class="sec-lead">Tidak ada biaya yang dibebankan. Kalau kamu mau, cukup sawer saja seikhlasnya untuk kebutuhan operasional pengembangan.</p>
       </header>
 
@@ -333,19 +326,18 @@
   <section class="sec sec-alt" id="unduh">
     <div class="wrap dl">
       <div class="dl-copy">
-        <p class="kicker">Unduh</p>
-        <h2>Pasang, izinkan kamera,<br>langsung <em>siaran</em>.</h2>
+        <h2>Pasang, izinkan kamera, langsung <em>siaran</em>.</h2>
         <p>APK di bawah ini adalah build <b>uji coba</b> yang bisa dipasang sekarang. Versi stabil sedang disiapkan untuk Google Play, jadi pembaruan nanti cukup lewat Play Store.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhoneLive-0.1.0-debug-70.apk">Unduh APK debug (build 70)</a>
           <span class="btn btn-soon" aria-disabled="true">Unduh APK di Play Store (coming soon)</span>
         </div>
-        <p class="mini">70,5 MB · 27 Desember 2026 · build debug untuk uji coba. Kabar rilis Play Store diumumkan di <a href="#harga">Group WhatsApp</a>.</p>
+        <p class="mini">70,5 MB · 27 Desember 2026 · build debug untuk uji coba. Kabar rilis Play Store diumumkan di <a href="https://chat.whatsapp.com/Ghshc3MMuxD614v5cpaTFd?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Group WhatsApp</a>.</p>
       </div>
       <dl class="spec">
         <div><dt>Android</dt><dd>8.0 Oreo ke atas (minSdk 26)</dd></div>
         <div><dt>Arsitektur</dt><dd>arm64-v8a &amp; armeabi-v7a</dd></div>
-        <div><dt>Ukuran</dt><dd>±65 MB (debug)</dd></div>
+        <div><dt>Ukuran</dt><dd>70,5 MB (debug)</dd></div>
         <div><dt>Izin utama</dt><dd>Kamera, mikrofon, internet</dd></div>
       </dl>
     </div>
@@ -355,7 +347,6 @@
   <section class="sec" id="tanya">
     <div class="wrap narrow">
       <header class="sec-head">
-        <p class="kicker">Pertanyaan</p>
         <h2>Yang sering ditanya.</h2>
       </header>
       <details>
@@ -374,6 +365,17 @@
         <summary>Ada asisten AI?</summary>
         <p>Ada, dan memakai API key milikmu sendiri (DeepSeek, ChatGPT, Claude, atau server berformat OpenAI). Tidak ada API key yang ditanam di aplikasi.</p>
       </details>
+    </div>
+  </section>
+
+  <!-- CTA PENUTUP -->
+  <section class="cta-end" aria-label="Unduh OPhoneLive">
+    <div class="wrap cta-end-in">
+      <p class="cta-end-text">Semua fitur, tanpa akun, tanpa biaya. <b>Pasang OPhoneLive sekarang</b> dan mulai siaran dari HP-mu.</p>
+      <a class="btn btn-primary" href="https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhoneLive-0.1.0-debug-70.apk" download>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Unduh APK (70,5 MB)
+      </a>
     </div>
   </section>
 

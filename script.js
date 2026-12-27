@@ -85,7 +85,10 @@
   var customInput = document.getElementById('customAmount');
   var SAWERIA = 'https://saweria.co/wartamimi';
   var HINT_DETAIL = 'Nominalnya disalin otomatis saat tombol ditekan — tinggal tempel di kolom nominal di halaman Saweria.';
+  var HINT_KOSONG = 'Isi nominalnya dulu, misalnya 75000, supaya bisa disalin otomatis.';
+  var HINT_GAGAL = 'Penyalinan otomatis tidak diizinkan browser ini. Salin nominalnya manual, lalu tempel di halaman Saweria.';
   var nominal = 5000;
+  var MAKS_DIGIT = 7;
 
   var rupiah = function (n) {
     return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -117,7 +120,7 @@
       donateBtn.target = '_blank';
       donateBtn.rel = 'noopener';
       donateBtn.textContent = 'Buka Saweria';
-      setHint('Tulis nominalnya dulu supaya bisa disalin, atau buka Saweria lalu isi sendiri di sana.');
+      setHint(HINT_KOSONG);
     }
   };
 
@@ -150,7 +153,7 @@
 
     if (customInput) {
       customInput.addEventListener('input', function () {
-        var bersih = String(customInput.value).replace(/[^\d]/g, '').slice(0, 10);
+        var bersih = String(customInput.value).replace(/[^\d]/g, '').replace(/^0+/, '').slice(0, MAKS_DIGIT);
         if (bersih !== customInput.value) customInput.value = bersih;
         nominal = bacaCustom();
         atur();
@@ -158,11 +161,16 @@
     }
 
     donateBtn.addEventListener('click', function () {
-      if (nominal > 0 && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(String(nominal)).then(function () {
-          setHint(rupiah(nominal) + ' sudah disalin. Tempel di kolom nominal di halaman Saweria, lalu isi nama dan pesanmu.');
-        }, function () {});
+      if (nominal <= 0) return;
+      if (!(navigator.clipboard && navigator.clipboard.writeText)) {
+        setHint(HINT_GAGAL);
+        return;
       }
+      navigator.clipboard.writeText(String(nominal)).then(function () {
+        setHint(rupiah(nominal) + ' sudah disalin. Tempel di kolom nominal di halaman Saweria, lalu isi nama dan pesanmu.');
+      }, function () {
+        setHint(HINT_GAGAL);
+      });
     });
 
     atur();
