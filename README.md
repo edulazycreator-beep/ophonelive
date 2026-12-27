@@ -2,7 +2,7 @@
 
 Landing page statis untuk **OPhoneLive**, aplikasi Android live streaming (kamera HP, capture card USB, input Wi-Fi → RTMP/RTMPS/SRT/RTSP/HTTP-FLV/NDI, overlay, subtitle otomatis).
 
-Situs: https://edulazycreator-beep.github.io/ophonelive/
+Situs: https://ophonelive.web.id/
 
 ## Isi
 

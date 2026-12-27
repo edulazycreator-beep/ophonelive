@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ophonelive.web.id/sitemap.xml
