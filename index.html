@@ -38,6 +38,7 @@
       <a href="#fitur">Fitur</a>
       <a href="#sumber">Sumber</a>
       <a href="#subtitle">Subtitle</a>
+      <a href="#layar">Layar</a>
       <a href="#unduh">Unduh</a>
       <a href="#donasi">Donasi</a>
     </nav>
@@ -49,6 +50,7 @@
     <a href="#fitur">Fitur</a>
     <a href="#sumber">Sumber</a>
     <a href="#subtitle">Subtitle</a>
+    <a href="#layar">Layar</a>
     <a href="#unduh">Unduh</a>
     <a href="#donasi">Donasi</a>
   </div>
@@ -78,35 +80,9 @@
       </div>
 
       <div class="hero-stage">
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="pv">
-              <img src="assets/img/podcast.jpg" alt="Pria berbicara di depan mikrofon siaran, ditampilkan sebagai pratinjau kamera" width="512" height="512">
-              <div class="pv-top">
-                <span class="badge-live"><i></i>LIVE</span>
-                <span class="badge-dim">1080p · 30fps</span>
-              </div>
-              <div class="pv-overlay">
-                <span class="tag-name">Siaran Malam</span>
-                <span class="tag-sub">Episode 12 · Ngobrol santai</span>
-              </div>
-              <div class="pv-caption"><span>selamat malam semuanya</span></div>
-            </div>
-            <div class="ctl">
-              <div class="ctl-row">
-                <span class="val"><b>02:14:08</b><small>durasi</small></span>
-                <span class="val"><b>3,4 Mbps</b><small>bitrate</small></span>
-                <span class="val"><b>−48 dB</b><small>mic</small></span>
-              </div>
-              <div class="ctl-btns">
-                <span class="cbtn">Mic</span>
-                <span class="cbtn">Overlay</span>
-                <span class="cbtn cbtn-rec">Rekam</span>
-                <span class="cbtn cbtn-stop">Akhiri</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <figure class="device hero-device">
+          <img src="assets/img/shots/studio.webp" alt="Layar Studio OPhoneLive: pratinjau kamera, tab Scene, Overlay, Audio, dan Kontrol, daftar scene, tombol REKAM dan GO LIVE." width="620" height="1371" fetchpriority="high">
+        </figure>
       </div>
     </div>
   </section>
@@ -212,12 +188,8 @@
           <li>Transkrip tersimpan dan bisa diekspor setelah siaran</li>
         </ul>
       </div>
-      <figure class="sub-demo" aria-label="Contoh subtitle di atas video">
-        <img src="assets/img/singer.jpg" alt="Penyanyi memakai headphone di depan mikrofon" width="512" height="512">
-        <figcaption class="sub-cap">
-          <span class="word">lagu</span><span class="word">ini</span><span class="word on">buat</span><span class="word on">kamu</span><span class="word">yang</span><span class="word">setia</span>
-        </figcaption>
-        <span class="sub-live"><i></i>live caption</span>
+      <figure class="device sub-shot">
+        <img src="assets/img/shots/subtitle.webp" alt="Halaman Subtitle Live: contoh teks di layar, pilihan mesin pengenal suara Android (on-device) dan Vosk (offline), bahasa Indonesia atau English, serta jumlah kata per baris." width="620" height="1371" loading="lazy" decoding="async">
       </figure>
     </div>
   </section>
@@ -248,8 +220,38 @@
     </div>
   </section>
 
+  <!-- TANGKAPAN LAYAR -->
+  <section class="sec" id="layar">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2>Tampilan asli <em>aplikasinya</em>.</h2>
+        <p class="sec-lead">Semua gambar di halaman ini diambil langsung dari OPhoneLive 0.1.0 di HP Android &mdash; bukan mockup.</p>
+      </header>
+      <div class="layar-grid">
+        <figure class="shot-wide">
+          <a href="assets/img/shots/studio-landscape.webp" target="_blank" rel="noopener">
+            <img src="assets/img/shots/studio-landscape.webp" alt="Layar Studio OPhoneLive dalam orientasi lanskap: pratinjau kamera 30 fps di kiri, tab Scene, Overlay, Audio, dan Kontrol di kanan, tombol REKAM dan GO LIVE di bawah." width="1200" height="543" loading="lazy" decoding="async">
+          </a>
+          <figcaption><b>Studio (lanskap)</b> &mdash; pratinjau di kiri, panel scene di kanan, tombol REKAM dan GO LIVE di bawah.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="assets/img/shots/beranda.webp" target="_blank" rel="noopener">
+            <img src="assets/img/shots/beranda.webp" alt="Halaman Beranda OPhoneLive: kartu kesiapan berisi tujuan, internet, kamera, dan baterai, daftar tujuan stream, scene terakhir, serta pintasan alat." width="484" height="1568" loading="lazy" decoding="async">
+          </a>
+          <figcaption><b>Beranda</b> &mdash; status kesiapan siaran dan pintasan cepat ke Studio.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="assets/img/shots/pengaturan.webp" target="_blank" rel="noopener">
+            <img src="assets/img/shots/pengaturan.webp" alt="Halaman Pengaturan OPhoneLive: pilihan mutu gambar hemat, seimbang, tajam, resolusi, orientasi, frame rate, codec, interval keyframe, dan bitrate video." width="620" height="1371" loading="lazy" decoding="async">
+          </a>
+          <figcaption><b>Pengaturan</b> &mdash; mutu gambar, resolusi, orientasi, frame rate, codec, dan bitrate video.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- UNDUH -->
-  <section class="sec" id="unduh">
+  <section class="sec sec-alt" id="unduh">
     <div class="wrap dl">
       <div class="dl-copy">
         <h2>Pasang, izinkan kamera, langsung <em>siaran</em>.</h2>
@@ -270,7 +272,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="sec sec-alt" id="tanya">
+  <section class="sec" id="tanya">
     <div class="wrap narrow">
       <header class="sec-head">
         <h2>Yang sering ditanya.</h2>
@@ -295,7 +297,7 @@
   </section>
 
   <!-- DONASI -->
-  <section class="sec" id="donasi">
+  <section class="sec sec-alt" id="donasi">
     <div class="wrap narrow">
       <header class="sec-head">
         <h2>Kalau terbantu, <em>sawer</em> seikhlasnya.</h2>
@@ -347,6 +349,7 @@
       <a href="#fitur">Fitur</a>
       <a href="#sumber">Sumber</a>
       <a href="#subtitle">Subtitle</a>
+      <a href="#layar">Layar</a>
       <a href="#unduh">Unduh</a>
       <a href="#donasi">Donasi</a>
     </nav>
