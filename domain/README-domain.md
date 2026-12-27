@@ -15,7 +15,17 @@ Situs dilayani **GitHub Pages dengan custom domain di root** — sama seperti `9
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `edulazycreator-beep.github.io` |
 
-Empat A record dipakai supaya situs tetap hidup walau satu IP GitHub bermasalah. CNAME `www` opsional (semua `www` otomatis dialihkan ke `@`).
+Empat A record dipakai supaya situs tetap hidup walau satu IP GitHub bermasalah.
+
+### `www.ophonelive.web.id` (opsional)
+
+Cukup **satu record** — GitHub Pages otomatis 301 `www` → apex dan sertifikat www ikut terbit:
+
+| Tipe | Nama | Nilai |
+|---|---|---|
+| CNAME | `www` | `edulazycreator-beep.github.io` |
+
+Setelah ditambah: `bash domain/pasang-www.sh --tunggu` (menunggu record, lalu memeriksa `https://www.ophonelive.web.id/` → 301 ke `https://ophonelive.web.id/`). Tidak perlu apa pun di GitHub.
 
 ## Langkah aktifkan
 
