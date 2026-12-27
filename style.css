@@ -244,7 +244,8 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 .don .btn{width:100%;margin:0;white-space:normal;text-align:center}
 .qr{margin:auto 0;padding:12px;background:#fff;border-radius:14px;width:min(100%,240px);line-height:0}
 .qr img{display:block;width:100%;height:auto;aspect-ratio:1}
-.don-meta{margin-top:-4px;font-size:.8rem;color:var(--text-3);letter-spacing:.01em}
+.don-meta{font-size:.8rem;color:var(--text-3);letter-spacing:.01em;line-height:1.4}
+.don > p:first-of-type{min-height:2.9em}
 .don-pay{display:flex;flex-direction:column;gap:12px;width:100%;margin:auto 0}
 .don-num{margin:0;padding:16px 10px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-2);color:var(--text);
   font-family:var(--font-head);font-weight:600;font-size:clamp(1.1rem,5vw,1.32rem);letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
