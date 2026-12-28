@@ -158,17 +158,10 @@
     var kHitung = document.getElementById('kHitung');
     var kStatus = document.getElementById('kritikStatus');
     var WA_NOMOR = '6737126597';
-    var kabar = function (teks, tipe) {
-      if (!kStatus) return;
-      kStatus.textContent = teks;
-      kStatus.classList.toggle('is-err', tipe === 'err');
-    };
+    var kabar = function (teks) { if (kStatus) kStatus.textContent = teks; };
     if (kPesan && kHitung) {
-      var hitungPesan = function () { kHitung.textContent = kPesan.value.length + '/1000'; };
-      kPesan.addEventListener('input', function () {
-        hitungPesan();
-        kPesan.removeAttribute('aria-invalid');
-      });
+      var hitungPesan = function () { kHitung.textContent = String(kPesan.value.length); };
+      kPesan.addEventListener('input', hitungPesan);
       hitungPesan();
     }
     kForm.addEventListener('submit', function (e) {
@@ -177,8 +170,8 @@
       var jenis = kForm.elements.jenis.value || 'Kritik & saran';
       var isi = kPesan ? kPesan.value.trim() : '';
       if (!isi) {
-        kabar('Tulis dulu pesannya sebelum dikirim.', 'err');
-        if (kPesan) { kPesan.setAttribute('aria-invalid', 'true'); kPesan.focus(); }
+        kabar('Tulis dulu pesannya sebelum dikirim.');
+        if (kPesan) kPesan.focus();
         return;
       }
       var teks = [
