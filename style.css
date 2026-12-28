@@ -276,20 +276,26 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 .dlg-foot{margin-top:12px;padding-top:14px;border-top:1px solid var(--border);font-size:.82rem;color:var(--text-3)}
 
 /* ---------- KRITIK & SARAN ---------- */
-.kritik{display:grid;gap:18px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:26px 22px 24px}
-.field{display:grid;gap:8px}
+.kritik{display:grid;gap:20px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:24px 18px 20px}
+.kritik-row{display:grid;gap:20px}
+.field{display:grid;gap:8px;min-width:0}
+.field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .field label{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-family:var(--font-head);font-weight:600;font-size:.95rem;line-height:1.3}
 .field .opt{font-family:var(--font-body);font-weight:400;font-size:.8rem;color:var(--text-3)}
 .field input,.field select,.field textarea{width:100%;min-height:48px;padding:13px 15px;font:inherit;font-size:.95rem;color:var(--text);background:var(--surface-2);border:1px solid var(--border-strong);border-radius:12px;transition:border-color .2s}
 .field textarea{min-height:150px;line-height:1.6;resize:vertical}
+.field textarea[aria-invalid="true"]{border-color:var(--warning)}
 .field select{appearance:none;padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--accent-soft) 50%),linear-gradient(135deg,var(--accent-soft) 50%,transparent 50%);background-position:calc(100% - 24px) calc(50% + 1px),calc(100% - 18px) calc(50% + 1px);background-size:6px 6px,6px 6px;background-repeat:no-repeat}
 .field input::placeholder,.field textarea::placeholder{color:var(--text-3);opacity:1}
 .field input:hover,.field select:hover,.field textarea:hover{border-color:var(--accent)}
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
 .field-hint{margin:0;text-align:right;font-size:.78rem;color:var(--text-3);font-variant-numeric:tabular-nums}
-.kritik .btn{width:100%}
-.kritik-status{margin:-6px 0 0;min-height:1.4em;font-size:.88rem;color:var(--accent-soft);text-align:center}
-.kritik-alt{margin:0;font-size:.88rem;color:var(--text-3);text-align:center}
+.kritik .btn{width:100%;margin-top:2px}
+.kritik .btn svg{width:18px;height:18px;flex:none}
+.kritik-status{margin:0;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);font-size:.88rem;line-height:1.5;color:var(--text-2);text-align:left}
+.kritik-status:empty{display:none}
+.kritik-status.is-err{border-color:rgba(255,204,0,.5);color:var(--warning)}
+.kritik-alt{margin:0;padding-top:18px;border-top:1px solid var(--border);font-size:.88rem;color:var(--text-3);text-align:center}
 .kritik-alt a{color:var(--accent-soft);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- ANIMASI GULIR ---------- */
@@ -326,6 +332,8 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   .stat:nth-child(2n){border-right:1px solid var(--border)}
   .stat:last-child{border-right:0}
   .cards,.src-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kritik{padding:32px 30px 28px;gap:22px}
+  .kritik-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .steps{grid-template-columns:repeat(3,1fr)}
   .foot-in{flex-direction:row;justify-content:space-between;align-items:flex-start}
 }
