@@ -9,7 +9,7 @@ Situs: https://ophonelive.web.id/
 | Berkas | Keterangan |
 |---|---|
 | `index.html` | Satu halaman: hero + mockup studio, fitur, sumber video, subtitle, alur 3 langkah, unduh APK, cara pasang (`#pasang`), FAQ, **donasi (QRIS + DANA)**, footer |
-| `privasi.html` | Kebijakan privasi, disusun dari kode aplikasi build 70. Perbarui kalau aplikasi mulai memakai layanan baru |
+| `privasi.html` | Kebijakan privasi, disusun dari kode aplikasi build 70 (masih berlaku untuk build 71). Perbarui kalau aplikasi mulai memakai layanan baru |
 | `style.css` | Semua gaya, palet dari `ui/theme/Color.kt` aplikasi (`#14080e`, `#519d48`, `#9bd192`, `#ff3b30`) |
 | `script.js` | Menu HP (drawer + scrim), gulir halus untuk tautan anchor, animasi muncul saat digulir (`[data-reveal]` + IntersectionObserver), sorot kata subtitle, ganti caption mockup, dialog DANA (`<dialog>` + salin nomor) |
 | `assets/img/` | `logo.png` (ikon aplikasi, dikecilkan ke 108²), `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `og.jpg` (1200×630). `shots/` = tangkapan layar asli aplikasi; **di `studio-landscape.webp` (gambar utama) gambar kameranya diganti color bar 8 warna, dan itu disebutkan di keterangan gambarnya**. `studio.webp` dan `mascot.png` dihapus 28 Des 2026: yang pertama memperlihatkan jam overlay terpotong, yang kedua tidak dipakai. |
@@ -30,10 +30,10 @@ Catatan struktur: tidak ada `.kicker` (label kecil di atas heading), tidak ada `
 
 ## Mengubah tautan unduhan
 
-Tombol "Unduh APK" di bagian `#unduh` (label penuh sebelumnya "Unduh APK debug (build 70)", diperpendek atas permintaan) menunjuk langsung ke rilis:
+Tombol "Unduh APK" di bagian `#unduh` (label penuh sebelumnya "Unduh APK debug (build 70)", diperpendek atas permintaan) menunjuk langsung ke rilis terbaru (build 71, 28 Des 2026):
 
 ```
-https://github.com/edulazycreator-beep/YukLive/releases/download/build-70/OPhoneLive-0.1.0-debug-70.apk
+https://github.com/edulazycreator-beep/YukLive/releases/download/build-71/OPhoneLive-0.1.0-debug-71.apk
 ```
 
 Di sebelahnya ada tombol nonaktif "Unduh APK di Play Store (coming soon)". Kalau aplikasi sudah tayang di Play Store, ganti `<span class="btn btn-soon">` menjadi `<a class="btn btn-primary" href="URL_PLAY_STORE">`.
