@@ -151,6 +151,47 @@
     });
   }
 
+  /* --- form kritik & saran dikirim lewat WhatsApp --- */
+  var kForm = document.getElementById('kritikForm');
+  if (kForm) {
+    var kPesan = document.getElementById('kPesan');
+    var kHitung = document.getElementById('kHitung');
+    var kStatus = document.getElementById('kritikStatus');
+    var WA_NOMOR = '6737126597';
+    var kabar = function (teks) { if (kStatus) kStatus.textContent = teks; };
+    if (kPesan && kHitung) {
+      var hitungPesan = function () { kHitung.textContent = String(kPesan.value.length); };
+      kPesan.addEventListener('input', hitungPesan);
+      hitungPesan();
+    }
+    kForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nama = (kForm.elements.nama.value || '').trim();
+      var jenis = kForm.elements.jenis.value || 'Kritik & saran';
+      var isi = kPesan ? kPesan.value.trim() : '';
+      if (!isi) {
+        kabar('Tulis dulu pesannya sebelum dikirim.');
+        if (kPesan) kPesan.focus();
+        return;
+      }
+      var teks = [
+        'Halo, saya ' + (nama || 'pengguna OPhoneLive') + '.',
+        '',
+        'Kritik & saran untuk OPhoneLive — ' + jenis + ':',
+        isi
+      ].join('\n');
+      var url = 'https://wa.me/' + WA_NOMOR + '?text=' + encodeURIComponent(teks);
+      var tab = window.open(url, '_blank');
+      if (tab) {
+        try { tab.opener = null; } catch (err) {}
+        kabar('WhatsApp dibuka di tab baru. Tekan kirim di sana.');
+      } else {
+        kabar('Membuka WhatsApp…');
+        window.location.href = url;
+      }
+    });
+  }
+
   /* --- garis nav saat digulir --- */
   var onScroll = function () {
     if (!nav) return;

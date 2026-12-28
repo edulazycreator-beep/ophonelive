@@ -41,6 +41,7 @@
       <a href="#subtitle">Subtitle</a>
       <a href="#layar">Layar</a>
       <a href="#donasi">Donasi</a>
+      <a href="#kritik">Kritik &amp; saran</a>
     </nav>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer">
       <span></span><span></span><span></span>
@@ -54,6 +55,7 @@
     <a href="#unduh">Unduh</a>
     <a href="#pasang">Cara pasang</a>
     <a href="#donasi">Donasi</a>
+    <a href="#kritik">Kritik &amp; saran</a>
   </div>
   <div class="scrim" id="scrim" hidden></div>
 </header>
@@ -364,6 +366,39 @@
     </div>
   </section>
 
+  <!-- KRITIK & SARAN -->
+  <section class="sec sec-alt" id="kritik">
+    <div class="wrap narrow">
+      <header class="sec-head">
+        <h2>Kritik &amp; <em>saran</em>.</h2>
+        <p class="sec-lead">Ada bug, fitur yang belum ada, atau ide supaya OPhoneLive lebih enak dipakai? Tulis di bawah, lalu kirim lewat WhatsApp.</p>
+      </header>
+      <form class="kritik" id="kritikForm" novalidate>
+        <div class="field">
+          <label for="kNama">Nama <span class="opt">boleh dikosongkan</span></label>
+          <input id="kNama" name="nama" type="text" maxlength="60" autocomplete="name" placeholder="Nama atau panggilanmu">
+        </div>
+        <div class="field">
+          <label for="kJenis">Jenis</label>
+          <select id="kJenis" name="jenis">
+            <option>Saran fitur</option>
+            <option>Laporan bug</option>
+            <option>Kritik tampilan</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="kPesan">Pesan <span class="opt">wajib diisi</span></label>
+          <textarea id="kPesan" name="pesan" rows="6" maxlength="1000" required placeholder="Tulis sedetail mungkin: apa yang terjadi, di HP apa, dan langkah mengulangnya."></textarea>
+          <p class="field-hint"><span id="kHitung">0</span>/1000</p>
+        </div>
+        <button class="btn btn-primary" type="submit">Kirim lewat WhatsApp</button>
+        <p class="kritik-status" id="kritikStatus" role="status"></p>
+        <p class="kritik-alt">Atau chat langsung ke <a href="https://wa.me/6737126597" target="_blank" rel="noopener">+673 7126597</a>.</p>
+      </form>
+    </div>
+  </section>
+
 </main>
 
 <dialog class="dlg" id="dlgDana" aria-labelledby="dlgDanaTitle">
@@ -390,6 +425,7 @@
       <a href="#unduh">Unduh</a>
       <a href="#pasang">Cara pasang</a>
       <a href="#donasi">Donasi</a>
+      <a href="#kritik">Kritik &amp; saran</a>
       <a href="privasi.html">Kebijakan privasi</a>
       <!-- KONTAK: ganti alamatnya, lalu hapus tanda komentar.
       <a href="mailto:EMAIL_KAMU">EMAIL_KAMU</a> -->
