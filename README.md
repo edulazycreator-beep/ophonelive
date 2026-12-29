@@ -12,7 +12,7 @@ Situs: https://ophonelive.web.id/
 | `privasi.html` | Kebijakan privasi, disusun dari kode aplikasi build 70 (masih berlaku untuk build 71). Perbarui kalau aplikasi mulai memakai layanan baru |
 | `style.css` | Semua gaya, palet dari `ui/theme/Color.kt` aplikasi (`#14080e`, `#519d48`, `#9bd192`, `#ff3b30`) |
 | `script.js` | Menu HP (drawer + scrim), gulir halus untuk tautan anchor, animasi muncul saat digulir (`[data-reveal]` + IntersectionObserver), form kritik → WhatsApp |
-| `assets/img/` | `logo.png` (ikon aplikasi, dikecilkan ke 108²), `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `og.jpg` (1200×630). `shots/` = tangkapan layar asli aplikasi; **di `studio-landscape.webp` (gambar utama) gambar kameranya diganti color bar 8 warna, dan itu disebutkan di keterangan gambarnya**. `studio.webp` dan `mascot.png` dihapus 28 Des 2026: yang pertama memperlihatkan jam overlay terpotong, yang kedua tidak dipakai. |
+| `assets/img/` | `logo.png` (ikon aplikasi, dikecilkan ke 108²), `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `og.jpg` = kartu berbagi 1200×630 (logo + judul "Live Streaming Multicamera — Gratis untuk Android"). `shots/` = tangkapan layar asli aplikasi versi 29 Des 2026 (tanpa olahan): `studio-landscape.webp` (hero 1200×543), `subtitle.webp`, `beranda.webp` (432×1568), `pengaturan.webp`. `studio.webp` dan `mascot.png` dihapus 28 Des 2026. |
 | `assets/fonts/` | Host Grotesk (variable 300–800) + Poppins 400/500/600, subset latin, woff2, lisensi OFL. **Font di-host sendiri** — tidak ada permintaan ke Google Fonts. |
 
 HTML/CSS/JS murni, tanpa build step.
