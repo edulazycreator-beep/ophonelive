@@ -30,17 +30,17 @@ Catatan struktur: tidak ada `.kicker` (label kecil di atas heading), tidak ada `
 
 ## Mengubah tautan unduhan
 
-Tombol "Unduh APK" di bagian `#unduh` (label penuh sebelumnya "Unduh APK debug (build 70)", diperpendek atas permintaan) menunjuk langsung ke rilis terbaru (build 71, 28 Des 2026):
+Tombol "Unduh APK V2" di hero dan bagian `#unduh` menunjuk ke satu tautan unduhan (30 Des 2026: APK rilis 0.2.0 / build 93, package `com.yuklive.app`, 43.751.603 byte = 41,7 MB, ditandatangani kunci rilis `CN=wartamimi, O=OPhoneLive`):
 
 ```
-https://github.com/edulazycreator-beep/YukLive/releases/download/build-71/OPhoneLive-0.1.0-debug-71.apk
+https://ai.wartamimi.web.id/unduh/OPhoneLive.apk
 ```
 
 Di sebelahnya ada tombol nonaktif "Unduh APK di Play Store (coming soon)". Kalau aplikasi sudah tayang di Play Store, ganti `<span class="btn btn-soon">` menjadi `<a class="btn btn-primary" href="URL_PLAY_STORE">`.
 
-Setiap ganti APK, ganti juga: kedua tautan unduhan, tanggal dan ukuran di `#unduh`.
+Setiap ganti APK, ganti juga: kedua tautan unduhan sama (hero + `#unduh`), tanggal, ukuran, dan versi di `#unduh` serta blok `.spec`.
 
-APK debug memakai package `com.yuklive.app.debug`, jadi versi Play Store (`com.yuklive.app`) terpasang sebagai aplikasi terpisah. Jangan menulis bahwa pembaruan APK debug lewat Play Store.
+APK rilis ini memakai package `com.yuklive.app` (bukan `.debug` lagi) dan ditandatangani kunci rilis (`CN=wartamimi, O=OPhoneLive`), jadi tidak bisa dipasang berdampingan dengan build debug lama `com.yuklive.app.debug`.
 
 ## Mengisi kontak
 
