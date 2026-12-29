@@ -66,7 +66,7 @@
 
   /* --- elemen muncul bertahap saat digulir --- */
   /* hero tidak ikut: elemen di layar pertama harus tampil seketika (LCP) */
-  var PILIH = '.stat, .sec-head, .card, #input .inv, .grp, .plan, .split-copy > *, .sub-shot, .steps li, .dl-copy > *, .spec > div, details, .shot, .pasang li';
+  var PILIH = '.stat, .sec-head, .promo, .card, #input .inv, .grp, .plan, .split-copy > *, .sub-shot, .steps li, .dl-copy > *, .spec > div, details, .shot, .pasang li';
   var simpul = document.querySelectorAll(PILIH);
   if (simpul.length && !kurangiGerak && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('reveal-on');
@@ -128,6 +128,38 @@
       } else {
         kabar('Membuka WhatsApp…');
         window.location.href = url;
+      }
+    });
+  }
+
+  /* --- salin kode penukaran promo --- */
+  var tombolSalin = document.querySelector('.promo-copy');
+  if (tombolSalin) {
+    var labelAsal = tombolSalin.textContent;
+    var selesai = function (ok) {
+      tombolSalin.textContent = ok ? 'Kode tersalin' : 'Salin manual: ' + tombolSalin.getAttribute('data-code');
+      tombolSalin.classList.toggle('is-done', ok);
+      window.setTimeout(function () {
+        tombolSalin.textContent = labelAsal;
+        tombolSalin.classList.remove('is-done');
+      }, 2200);
+    };
+    tombolSalin.addEventListener('click', function () {
+      var kode = tombolSalin.getAttribute('data-code') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(kode).then(function () { selesai(true); }, function () { selesai(false); });
+      } else {
+        var kotak = document.createElement('textarea');
+        kotak.value = kode;
+        kotak.setAttribute('readonly', '');
+        kotak.style.position = 'fixed';
+        kotak.style.opacity = '0';
+        document.body.appendChild(kotak);
+        kotak.select();
+        var berhasil = false;
+        try { berhasil = document.execCommand('copy'); } catch (err) { berhasil = false; }
+        document.body.removeChild(kotak);
+        selesai(berhasil);
       }
     });
   }

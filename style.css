@@ -255,6 +255,20 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 .plan .mini{margin-top:-6px !important}
 .plan .mini b{color:var(--text-2);font-weight:600}
 
+/* pemberitahuan promo di atas kartu harga */
+.promo{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-bottom:26px;padding:20px 22px;border:1px solid var(--accent);border-radius:var(--r-lg);background:linear-gradient(118deg,rgba(81,157,72,.22),var(--surface) 66%)}
+.promo-body{flex:1 1 320px;display:grid;gap:5px}
+.promo-tag{display:flex;align-items:center;gap:8px;font-family:var(--font-head);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-soft)}
+.promo-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(255,59,48,.2)}
+.promo-title{font-family:var(--font-head);font-weight:600;font-size:1.16rem;line-height:1.32;letter-spacing:-.01em}
+.promo-title b{color:var(--accent-soft);font-weight:700}
+.promo-text{font-size:.9rem;line-height:1.5;color:var(--text-2)}
+.promo-text b{color:var(--text);font-weight:600}
+.promo-code{display:inline-block;font-family:var(--font-head);font-weight:700;font-size:.95rem;letter-spacing:.03em;color:var(--black);background:var(--accent);padding:.1em .5em .16em;border-radius:.35em;user-select:all}
+.promo-copy{flex:1 1 auto;min-height:44px;padding:12px 24px;border:1px solid var(--border-strong);border-radius:999px;background:transparent;color:var(--text);font-family:var(--font-head);font-weight:600;font-size:.92rem;line-height:1;transition:border-color .2s,color .2s,background .2s}
+.promo-copy:hover{border-color:var(--accent);color:var(--accent-soft)}
+.promo-copy.is-done{background:var(--accent);border-color:var(--accent);color:var(--black)}
+
 /* ---------- KRITIK & SARAN ---------- */
 .kritik{display:grid;gap:18px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:26px 22px 24px}
 .field{display:grid;gap:8px}
@@ -306,6 +320,8 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   .stat:last-child{border-right:0}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .inv{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  .promo{padding:24px 28px}
+  .promo-copy{flex:0 0 auto}
   .steps{grid-template-columns:repeat(3,1fr)}
   .foot-in{flex-direction:row;justify-content:space-between;align-items:flex-start}
 }
