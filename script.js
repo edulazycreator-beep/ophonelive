@@ -132,20 +132,35 @@
     });
   }
 
+  /* --- toast singkat --- */
+  var toast = document.getElementById('toast');
+  var toastMsg = toast ? toast.querySelector('.toast-msg') : null;
+  var toastTimer = null;
+  var kasihToast = function (pesan, gagal) {
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = pesan;
+    toast.classList.toggle('is-err', !!gagal);
+    toast.classList.add('is-on');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.classList.remove('is-on'); }, 2600);
+  };
+
   /* --- salin kode penukaran promo --- */
   var tombolSalin = document.querySelector('.promo-copy');
   if (tombolSalin) {
     var labelAsal = tombolSalin.textContent;
+    var kodeSalin = tombolSalin.getAttribute('data-code') || '';
     var selesai = function (ok) {
-      tombolSalin.textContent = ok ? 'Kode tersalin' : 'Salin manual: ' + tombolSalin.getAttribute('data-code');
+      tombolSalin.textContent = ok ? 'Kode tersalin' : 'Salin manual: ' + kodeSalin;
       tombolSalin.classList.toggle('is-done', ok);
+      kasihToast(ok ? 'Kode ' + kodeSalin + ' disalin ke papan klip' : 'Gagal menyalin otomatis. Salin manual: ' + kodeSalin, !ok);
       window.setTimeout(function () {
         tombolSalin.textContent = labelAsal;
         tombolSalin.classList.remove('is-done');
       }, 2200);
     };
     tombolSalin.addEventListener('click', function () {
-      var kode = tombolSalin.getAttribute('data-code') || '';
+      var kode = kodeSalin;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(kode).then(function () { selesai(true); }, function () { selesai(false); });
       } else {
