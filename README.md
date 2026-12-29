@@ -38,7 +38,7 @@ https://github.com/edulazycreator-beep/YukLive/releases/download/build-71/OPhone
 
 Di sebelahnya ada tombol nonaktif "Unduh APK di Play Store (coming soon)". Kalau aplikasi sudah tayang di Play Store, ganti `<span class="btn btn-soon">` menjadi `<a class="btn btn-primary" href="URL_PLAY_STORE">`.
 
-Setiap ganti APK, ganti juga: kedua tautan unduhan, tanggal dan ukuran di `#unduh`, serta kode SHA-256 di `#pasang` (`sha256sum namafile.apk`).
+Setiap ganti APK, ganti juga: kedua tautan unduhan, tanggal dan ukuran di `#unduh`.
 
 APK debug memakai package `com.yuklive.app.debug`, jadi versi Play Store (`com.yuklive.app`) terpasang sebagai aplikasi terpisah. Jangan menulis bahwa pembaruan APK debug lewat Play Store.
 

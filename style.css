@@ -214,7 +214,6 @@ section[id]{scroll-margin-top:84px}
 .pasang h3::before{content:counter(p) '. ';color:var(--accent-soft)}
 .pasang p{color:var(--text-2);font-size:.94rem}
 .pasang b{color:var(--text);font-weight:600}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;color:var(--text);overflow-wrap:anywhere}
 
 /* ---------- HALAMAN TEKS (privasi) ---------- */
 .doc{padding:48px 0 88px}
