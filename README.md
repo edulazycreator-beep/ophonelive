@@ -8,25 +8,25 @@ Situs: https://ophonelive.web.id/
 
 | Berkas | Keterangan |
 |---|---|
-| `index.html` | Satu halaman: hero + mockup studio, fitur, sumber video, subtitle, alur 3 langkah, unduh APK, cara pasang (`#pasang`), FAQ, **donasi (QRIS + DANA)**, footer |
+| `index.html` | Satu halaman: hero + mockup studio, fitur, input (`#input`, 14 item), overlay (`#overlay`), subtitle, alur 3 langkah, tangkapan layar, **harga (`#harga`, Gratis & Pro)**, unduh APK, cara pasang (`#pasang`), FAQ, kritik & saran, footer |
 | `privasi.html` | Kebijakan privasi, disusun dari kode aplikasi build 70 (masih berlaku untuk build 71). Perbarui kalau aplikasi mulai memakai layanan baru |
 | `style.css` | Semua gaya, palet dari `ui/theme/Color.kt` aplikasi (`#14080e`, `#519d48`, `#9bd192`, `#ff3b30`) |
-| `script.js` | Menu HP (drawer + scrim), gulir halus untuk tautan anchor, animasi muncul saat digulir (`[data-reveal]` + IntersectionObserver), sorot kata subtitle, ganti caption mockup, dialog DANA (`<dialog>` + salin nomor) |
+| `script.js` | Menu HP (drawer + scrim), gulir halus untuk tautan anchor, animasi muncul saat digulir (`[data-reveal]` + IntersectionObserver), form kritik → WhatsApp |
 | `assets/img/` | `logo.png` (ikon aplikasi, dikecilkan ke 108²), `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `og.jpg` (1200×630). `shots/` = tangkapan layar asli aplikasi; **di `studio-landscape.webp` (gambar utama) gambar kameranya diganti color bar 8 warna, dan itu disebutkan di keterangan gambarnya**. `studio.webp` dan `mascot.png` dihapus 28 Des 2026: yang pertama memperlihatkan jam overlay terpotong, yang kedua tidak dipakai. |
 | `assets/fonts/` | Host Grotesk (variable 300–800) + Poppins 400/500/600, subset latin, woff2, lisensi OFL. **Font di-host sendiri** — tidak ada permintaan ke Google Fonts. |
 
 HTML/CSS/JS murni, tanpa build step.
 
-Bagian **Harga (paket) dan grup WhatsApp sudah dihapus** 27 Des 2026 — jangan ditambahkan lagi tanpa diminta.
+## Harga (`#harga`, 29 Des 2026)
 
-## Donasi (`#donasi`, 27 Des 2026)
+Dua kartu: **Gratis** (Rp 0, selamanya) dan **Pro** dengan tiga pilihan masa: 1 Bulan Rp 29.000, 1 Tahun Rp 199.000, Selamanya Rp 399.000. Angka ini disamakan dengan `core/license/Plan.kt` di repo YukLive — kalau harga di aplikasi berubah, ganti di sini juga.
 
-- Kartu **QRIS** — gambar kode QRIS asli (dari pemilik, 27 Des 2026) di `assets/img/qris.png` (600×600, hitam-putih, quiet zone 4 modul, merchant TAMI MEDIA). Ditampilkan dalam kotak putih `.qr` (maks 240px) supaya kontras pindai terjaga. **QRIS tidak langsung tampil**: kotaknya tertutup lapisan gelap bergaris dengan tombol **Tampilkan QRIS** di tengah; setelah ditekan, penutup tersapu (animasi `qrHapus` + kilau `qrSapu`) dan kode QR muncul tajam. Tombol hanya sekali pakai (tidak ada tombol sembunyikan lagi).
-- Kartu **DANA** — nomor **0812-2015-6169** a.n. Munawar Tamimi, ditampilkan besar di `.don-num`. Tombol "Donasi DANA" membuka `<dialog id="dlgDana">` (`showModal`), tombol di dalamnya menyalin `081220156169` ke clipboard; bila clipboard ditolak, pesan "Salin manual: …" muncul.
-- Tautan `#donasi` ada di nav, drawer HP, dan footer.
-- Nomor berasal dari data surat lamaran (ingatan sesi lama), sudah dikonfirmasi pemilik 27 Des 2026.
+- Tombol **Beli lisensi** = `wa.me/6737126597?text=…` (nomor penjual di `SELLER_WHATSAPP` YukLive) dengan pesan berisi pilihan paket.
+- Isi paket Gratis/Pro diambil dari `strings.xml` (free_* dan pro_*). Satu kode lisensi untuk satu HP, ditukarkan di Pengaturan → Lisensi → Tukarkan lisensi.
+- Bagian **Donasi (QRIS + DANA) sudah dihapus** 29 Des 2026 bersama `assets/img/qris.png` — jangan ditambahkan lagi tanpa diminta.
+- Tautan `#harga` ada di nav desktop, drawer HP, dan footer.
 
-Catatan struktur: tidak ada `.kicker` (label kecil di atas heading), tidak ada `<br>` paksa di heading (`text-wrap: balance` yang mengatur), tinggi tombol minimal 44px, dan `#fitur` memakai daftar bergaris (bukan kartu) dengan judul menempel di kiri pada ≥1100px. Tidak ada kartu CTA penutup (`.cta-end`) — dihapus atas permintaan; halaman berakhir di FAQ, bagian Donasi, lalu footer.
+Catatan struktur: tidak ada `.kicker` (label kecil di atas heading), tidak ada `<br>` paksa di heading (`text-wrap: balance` yang mengatur), tinggi tombol minimal 44px, dan `#fitur` memakai daftar bergaris (bukan kartu) dengan judul menempel di kiri pada ≥1100px. Tidak ada kartu CTA penutup (`.cta-end`) — dihapus atas permintaan; halaman berakhir di FAQ, bagian Kritik & saran, lalu footer.
 
 ## Mengubah tautan unduhan
 

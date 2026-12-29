@@ -159,14 +159,15 @@ section[id]{scroll-margin-top:84px}
 .card h3{grid-area:1/2;align-self:center;font-size:1.1rem;margin:0}
 .card p{grid-area:2/1/3/3;color:var(--text-2);font-size:.94rem}
 
-/* ---------- SUMBER ---------- */
-.src-grid{display:grid;gap:14px}
-.src{position:relative;padding:26px 24px;border:1px solid var(--border);border-radius:var(--r-lg);background:linear-gradient(160deg,var(--surface),rgba(32,19,26,.3))}
-.src-no{font-family:var(--font-head);font-weight:700;font-size:.82rem;letter-spacing:.1em;color:var(--accent);margin-bottom:16px}
-.src h3{font-size:1.2rem;margin-bottom:8px}
-.src p{color:var(--text-2);font-size:.94rem}
-.src-tag{margin-top:16px;font-family:var(--font-head);font-weight:600;font-size:.78rem;color:var(--accent-soft)}
-.note{margin-top:22px;font-size:.88rem;color:var(--text-3)}
+/* ---------- DAFTAR INPUT & OVERLAY ---------- */
+/* daftar bernomor bergaris: nomor kecil hijau di kiri, nama di kanan */
+.inv{list-style:none;counter-reset:inv;margin:0;padding:0;display:grid;gap:0;border-bottom:1px solid var(--border)}
+.inv li{counter-increment:inv;position:relative;padding:14px 2px 14px 46px;border-top:1px solid var(--border);font-family:var(--font-head);font-weight:500;font-size:.97rem;line-height:1.35;color:var(--text)}
+.inv li::before{content:counter(inv,decimal-leading-zero);position:absolute;left:2px;top:14px;font-family:var(--font-head);font-weight:700;font-size:.76rem;letter-spacing:.1em;color:var(--accent);font-variant-numeric:tabular-nums}
+.grp+.grp{margin-top:48px}
+.grp-title{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-family:var(--font-head);font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+.grp-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.tmpl{margin-top:18px;font-family:var(--font-head);font-weight:600;font-size:.92rem;color:var(--accent-soft)}
 
 /* ---------- SUBTITLE ---------- */
 .split{display:flex;flex-direction:column;gap:40px}
@@ -236,44 +237,24 @@ summary::after{content:'+';position:absolute;right:22px;top:50%;transform:transl
 details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 
-/* ---------- DONASI ---------- */
-.don-grid{display:grid;gap:16px;align-items:stretch}
-.don{display:flex;flex-direction:column;align-items:center;gap:12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:26px 24px;text-align:center}
-.don h3{font-size:1.15rem}
-.don p{color:var(--text-2);font-size:.94rem;max-width:26em}
-.don b{color:var(--text);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.don .btn{width:100%;margin:0;white-space:normal;text-align:center}
-/* QRIS: tertutup sampai tombol "Tampilkan QRIS" ditekan, lalu terhapus dengan sapuan */
-.qr{position:relative;margin:auto 0;padding:12px;background:#fff;border-radius:14px;width:min(100%,240px);line-height:0;overflow:hidden;isolation:isolate}
-.qr:focus{outline:none}
-.qr:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.qr img{display:block;width:100%;height:auto;aspect-ratio:1}
-.qr-veil{position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 11px),linear-gradient(150deg,#33222b,#170b11);box-shadow:inset 0 0 0 1px var(--border-strong);will-change:clip-path}
-.qr-sweep{position:absolute;top:-10%;left:0;width:26%;height:120%;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);filter:blur(6px)}
-.qr .qr-btn{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0 auto;width:max-content;max-width:calc(100% - 24px);white-space:nowrap;padding:13px 20px;font-size:.9rem;background:var(--surface-2);box-shadow:0 12px 26px -14px #000}
-.qr .qr-btn:active{transform:translateY(-50%) scale(.97)}
-.qr .qr-btn:hover{background:var(--surface-2)}
-.qr.is-on .qr-veil{animation:qrHapus .8s .1s cubic-bezier(.3,.7,.3,1) forwards}
-.qr.is-on .qr-sweep{animation:qrSapu .8s .1s cubic-bezier(.3,.7,.3,1) forwards}
-.qr.is-on .qr-btn{opacity:0;pointer-events:none;transition:opacity .16s ease}
-@keyframes qrHapus{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
-@keyframes qrSapu{0%{opacity:0;transform:translateX(-100%)}18%{opacity:.75}100%{opacity:0;transform:translateX(420%)}}
-.don-meta{font-size:.8rem;color:var(--text-3);letter-spacing:.01em;line-height:1.4}
-.don > p:first-of-type{min-height:2.9em}
-.don-pay{display:flex;flex-direction:column;gap:12px;width:100%;margin:auto 0}
-.don-num{margin:0;padding:16px 10px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-2);color:var(--text);
-  font-family:var(--font-head);font-weight:600;font-size:clamp(1.1rem,5vw,1.32rem);letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
-
-.dlg{width:min(100% - 32px,400px);margin:auto;border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--surface-2);color:var(--text);padding:30px 24px 26px;text-align:center}
-.dlg::backdrop{background:rgba(13,5,9,.8)}
-.dlg-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--text-3);font-size:1.6rem;line-height:1;cursor:pointer}
-.dlg-x:hover{color:var(--text);background:var(--surface)}
-.dlg h3{font-size:1.2rem;margin-bottom:10px}
-.dlg-lead{color:var(--text-2);font-size:.92rem}
-.dlg-lead b{color:var(--text);font-weight:600}
-.dlg-num{font-family:var(--font-head);font-weight:700;font-size:1.7rem;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin:14px 0 18px;user-select:all}
-.dlg-hint{min-height:1.2em;font-size:.84rem;color:var(--accent-soft)}
-.dlg-foot{margin-top:12px;padding-top:14px;border-top:1px solid var(--border);font-size:.82rem;color:var(--text-3)}
+/* ---------- HARGA ---------- */
+.plans{display:grid;gap:18px;align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:20px;padding:28px 22px 26px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
+.plan-pro{border-color:var(--accent);background:linear-gradient(170deg,rgba(81,157,72,.13),var(--surface) 52%)}
+.plan-head{display:grid;gap:6px}
+.plan h3{font-size:1.5rem;font-weight:700}
+.plan-note{color:var(--text-2);font-size:.92rem}
+.plan-price{margin:0;border-block:1px solid var(--border)}
+.plan-price div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid var(--border)}
+.plan-price div:last-child{border-bottom:0}
+.plan-price dt{font-size:.9rem;color:var(--text-2)}
+.plan-price dd{margin:0;font-family:var(--font-head);font-weight:700;font-size:1.05rem;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan-pro .plan-price dd{color:var(--accent-soft)}
+.plan .ticks{margin:0}
+.plan .ticks b{color:var(--text);font-weight:600}
+.plan .btn{width:100%;margin-top:auto;white-space:normal;text-align:center}
+.plan .mini{margin-top:-6px !important}
+.plan .mini b{color:var(--text-2);font-weight:600}
 
 /* ---------- KRITIK & SARAN ---------- */
 .kritik{display:grid;gap:18px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:26px 22px 24px}
@@ -320,12 +301,12 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
 
 @media (min-width:620px){
   .pasang{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .don-grid{grid-template-columns:1fr 1fr}
   .strip-in{grid-template-columns:repeat(4,1fr)}
   .stat{border-bottom:0;border-right:1px solid var(--border)}
   .stat:nth-child(2n){border-right:1px solid var(--border)}
   .stat:last-child{border-right:0}
-  .cards,.src-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inv{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
   .steps{grid-template-columns:repeat(3,1fr)}
   .foot-in{flex-direction:row;justify-content:space-between;align-items:flex-start}
 }
@@ -343,7 +324,8 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   .sec{padding:104px 0}
   .sec-head{margin-bottom:56px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-  .src-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .inv{grid-template-columns:repeat(3,minmax(0,1fr))}
   .split{flex-direction:row;align-items:center;gap:64px}
   .split-copy{flex:1}
   .sub-shot{flex:0 0 auto;width:min(26vw,286px);margin:0}
@@ -372,6 +354,4 @@ details p{padding:0 22px 22px;color:var(--text-2);font-size:.94rem}
   *,*::before,*::after{animation:none !important;transition:none !important}
   html{scroll-behavior:auto}
   .reveal-on [data-reveal]{opacity:1 !important;transform:none !important}
-  /* QRIS tanpa animasi: penutup langsung hilang saat dibuka */
-  .qr.is-on .qr-veil,.qr.is-on .qr-sweep{display:none}
 }
